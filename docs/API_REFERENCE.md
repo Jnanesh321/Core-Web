@@ -72,7 +72,7 @@ Paginated list endpoints return:
 
 | Endpoint Group | Required Role(s) |
 | :--- | :--- |
-| Public reads (`/health`, `/settings`, `/events`, `/projects`, `/announcements`) | None (Public) |
+| Public reads (`/health`, `/settings`, `/events`, `/projects`, `/announcements`, `/members`, `/achievements`, `/gallery`) | None (Public) |
 | Student actions (`POST /events/[slug]/register`, `GET /me/registrations`, `POST/GET /join`) | Authenticated (`STUDENT`+) |
 | Event Management (`POST /admin/events`, `PATCH /admin/events/[id]`) | `ADMIN`, `SUPER_ADMIN`, or `EVENT_ORGANIZER` |
 | Content Management (`POST/PATCH /admin/projects*`, `POST/PATCH /admin/announcements*`) | `ADMIN`, `SUPER_ADMIN`, or `CONTENT_CONTRIBUTOR` |
@@ -308,6 +308,43 @@ Lists `published: true` announcements ordered by `priority` desc (`URGENT`, `IMP
   | `page` | `number` | `1` | Integer `>= 1` |
   | `limit` | `number` | `10` | Integer `1..50` |
 - **Response (`200`):** `{ ok: true, data: { items: [...], pagination: {...} } }`
+
+### `GET /api/members`
+Lists `ACTIVE` CoRE members with strictly public fields (never exposes `email`, `phone`, `usn`, or `passwordHash`).
+- **Auth:** Public
+- **Query Parameters:**
+  | Param | Type | Default | Description |
+  | :--- | :--- | :--- | :--- |
+  | `search` | `string` | — | Case-insensitive match on `displayName`, `username`, `department`, `bio` (max 80) |
+  | `skill` | `string` | — | Exact case-insensitive `Skill.name` filter (max 50) |
+  | `page` | `number` | `1` | Integer `>= 1` |
+  | `limit` | `number` | `24` | Integer `1..50` |
+- **Response (`200`):** `{ ok: true, data: { items: [...], pagination: {...} } }`
+  Each item includes: `id`, `username`, `displayName`, `bio`, `avatarUrl`, `department`, `batchYear`, `joinedAt`, `skills` (`[{ id, name, category, proficiency }]`), `links` (`[{ id, title, url, icon }]`), `studentProfile` (`{ department, year } | null`), `projectsCount`.
+
+### `GET /api/achievements`
+Lists verified public club achievements (`verified: true`) ordered by `date` desc, `createdAt` desc.
+- **Auth:** Public
+- **Query Parameters:**
+  | Param | Type | Default | Description |
+  | :--- | :--- | :--- | :--- |
+  | `search` | `string` | — | Search `title`, `description`, `issuer` (max 80) |
+  | `page` | `number` | `1` | Integer `>= 1` |
+  | `limit` | `number` | `20` | Integer `1..50` |
+- **Response (`200`):** `{ ok: true, data: { items: [...], pagination: {...} } }`
+  Each item includes: `id`, `title`, `slug`, `description`, `proofUrl`, `issuer`, `date`, `createdAt`, `members` (`[{ role, id, username, displayName, avatarUrl, department, batchYear }]`).
+
+### `GET /api/gallery`
+Lists public `Album` records ordered by `createdAt` desc, including linked event and nested `Media` items.
+- **Auth:** Public
+- **Query Parameters:**
+  | Param | Type | Default | Description |
+  | :--- | :--- | :--- | :--- |
+  | `eventId` | `string` | — | Filter albums linked to a specific `Event.id` |
+  | `page` | `number` | `1` | Integer `>= 1` |
+  | `limit` | `number` | `12` | Integer `1..50` |
+- **Response (`200`):** `{ ok: true, data: { items: [...], pagination: {...} } }`
+  Each item includes: `id`, `title`, `slug`, `description`, `coverUrl`, `createdAt`, `event` (`{ id, title, slug } | null`), `media` (`[{ id, title, url, type, createdAt }]`).
 
 ---
 
