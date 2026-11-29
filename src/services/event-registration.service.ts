@@ -329,3 +329,87 @@ export async function cancelRegistration(
     };
   });
 }
+
+const CSV_COLUMNS = [
+  { key: "name", label: "name" },
+  { key: "email", label: "email" },
+  { key: "usn", label: "usn" },
+  { key: "department", label: "department" },
+  { key: "year", label: "year" },
+  { key: "phone", label: "phone" },
+  { key: "teamName", label: "teamName" },
+  { key: "status", label: "status" },
+  { key: "registeredAt", label: "registeredAt" },
+];
+
+export async function exportEventRegistrationsCsv(
+  eventId: string,
+  statusFilter?: RegistrationStatus
+): Promise<{ csv: string; rowCount: number }> {
+  const { formatCsv } = await import("@/lib/csv");
+
+  const BATCH_SIZE = 500;
+  let offset = 0;
+  let hasMore = true;
+  const allRows: Array<Record<string, unknown>> = [];
+
+  while (hasMore) {
+    const batch = await prisma.eventRegistration.findMany({
+      where: {
+        eventId,
+        status: statusFilter ? statusFilter : undefined,
+      },
+      take: BATCH_SIZE,
+      skip: offset,
+      orderBy: { registeredAt: "asc" },
+      select: {
+        id: true,
+        status: true,
+        registeredAt: true,
+        user: {
+          select: {
+            name: true,
+            email: true,
+            studentProfile: {
+              select: {
+                usn: true,
+                department: true,
+                year: true,
+                phone: true,
+              },
+            },
+          },
+        },
+        team: {
+          select: {
+            name: true,
+          },
+        },
+      },
+    });
+
+    for (const reg of batch) {
+      allRows.push({
+        name: reg.user.name || "",
+        email: reg.user.email || "",
+        usn: reg.user.studentProfile?.usn || "",
+        department: reg.user.studentProfile?.department || "",
+        year: reg.user.studentProfile?.year ? String(reg.user.studentProfile.year) : "",
+        phone: reg.user.studentProfile?.phone || "",
+        teamName: reg.team?.name || "",
+        status: reg.status,
+        registeredAt: reg.registeredAt.toISOString(),
+      });
+    }
+
+    if (batch.length < BATCH_SIZE) {
+      hasMore = false;
+    } else {
+      offset += BATCH_SIZE;
+    }
+  }
+
+  const csv = formatCsv(CSV_COLUMNS, allRows);
+  return { csv, rowCount: allRows.length };
+}
+
