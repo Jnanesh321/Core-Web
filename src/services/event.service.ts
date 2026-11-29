@@ -585,6 +585,9 @@ export async function registerStudentForEvent(
     }
 
     if (event.capacity !== null) {
+      // Acquire row-level lock on the Event row to serialize concurrent capacity checks
+      await tx.$queryRaw`SELECT id FROM "events" WHERE id = ${event.id} FOR UPDATE`;
+
       const activeCount = await tx.eventRegistration.count({
         where: {
           eventId: event.id,
