@@ -4,6 +4,8 @@ import { RoleName } from "@prisma/client";
 import { adminApplicationsQuerySchema } from "@/types/membership.schema";
 import { getAdminApplications } from "@/services/membership.service";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
   try {
     await requireRole(RoleName.ADMIN);
