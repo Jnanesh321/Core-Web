@@ -412,4 +412,3 @@ export async function exportEventRegistrationsCsv(
   const csv = formatCsv(CSV_COLUMNS, allRows);
   return { csv, rowCount: allRows.length };
 }
-
