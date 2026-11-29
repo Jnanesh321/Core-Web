@@ -1,111 +1,121 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AuthError, requireAuth } from "@/lib/auth";
-import { registerForEventSchema } from "@/types/event.schema";
+import { registerEventSchema } from "@/types/event-registration.schema";
 import {
-  EventServiceError,
-  registerStudentForEvent,
-} from "@/services/event.service";
+  cancelRegistration,
+  CancellationUnavailableError,
+  DuplicateRegistrationError,
+  EventCapacityReachedError,
+  EventNotFoundError,
+  IneligibleForEventError,
+  registerForEvent,
+  RegistrationClosedError,
+  RegistrationNotFoundError,
+  TeamMemberNotFoundError,
+} from "@/services/event-registration.service";
+import { Prisma } from "@prisma/client";
 
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { slug: string } }
-) {
+interface RouteParams {
+  params: {
+    slug: string;
+  };
+}
+
+export async function POST(req: NextRequest, { params }: RouteParams) {
   try {
     const user = await requireAuth();
+    const { slug } = params;
 
-    const slug = params?.slug?.trim();
     if (!slug) {
+      return NextResponse.json({ error: "Event slug is required" }, { status: 400 });
+    }
+
+    const body = await req.json().catch(() => ({}));
+    const parsed = registerEventSchema.safeParse(body);
+
+    if (!parsed.success) {
       return NextResponse.json(
         {
-          ok: false,
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "Event slug is required",
-          },
+          error: "Validation failed",
+          details: parsed.error.flatten().fieldErrors,
         },
         { status: 400 }
       );
     }
 
-    let body: unknown = {};
-    const rawText = await req.text();
-    if (rawText.trim() !== "") {
-      try {
-        body = JSON.parse(rawText);
-      } catch {
-        return NextResponse.json(
-          {
-            ok: false,
-            error: {
-              code: "INVALID_JSON",
-              message: "Invalid JSON request body",
-            },
-          },
-          { status: 400 }
-        );
-      }
-    }
+    const registration = await registerForEvent(slug, user, parsed.data);
 
-    const validation = registerForEventSchema.safeParse(body);
-    if (!validation.success) {
-      const flattened = validation.error.flatten();
-      return NextResponse.json(
-        {
-          ok: false,
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "Validation failed",
-            details: flattened.fieldErrors,
-            formErrors: flattened.formErrors,
-          },
-        },
-        { status: 400 }
-      );
-    }
-
-    const data = await registerStudentForEvent(
-      slug,
-      user.id,
-      validation.data
-    );
-
-    return NextResponse.json({ ok: true, data }, { status: 201 });
-  } catch (err) {
-    if (err instanceof AuthError) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: {
-            code: "UNAUTHORIZED",
-            message: err.message,
-          },
-        },
-        { status: 401 }
-      );
-    }
-    if (err instanceof EventServiceError) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: {
-            code: err.code,
-            message: err.message,
-          },
-        },
-        { status: err.statusCode }
-      );
-    }
-
-    console.error("[EventRegisterRoute] Error registering for event:", err);
     return NextResponse.json(
       {
-        ok: false,
-        error: {
-          code: "INTERNAL_ERROR",
-          message: "Internal server error",
-        },
+        ok: true,
+        data: registration,
       },
-      { status: 500 }
+      { status: 201 }
     );
+  } catch (err) {
+    if (err instanceof AuthError) {
+      return NextResponse.json({ error: err.message }, { status: 401 });
+    }
+    if (err instanceof EventNotFoundError) {
+      return NextResponse.json({ error: err.message }, { status: 404 });
+    }
+    if (err instanceof IneligibleForEventError) {
+      return NextResponse.json({ error: err.message }, { status: 403 });
+    }
+    if (err instanceof RegistrationClosedError) {
+      return NextResponse.json({ error: "REGISTRATION_CLOSED" }, { status: 409 });
+    }
+    if (
+      err instanceof EventCapacityReachedError ||
+      err instanceof DuplicateRegistrationError
+    ) {
+      return NextResponse.json({ error: err.message }, { status: 409 });
+    }
+    if (err instanceof TeamMemberNotFoundError) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
+    }
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+      return NextResponse.json(
+        { error: "User is already registered for this event" },
+        { status: 409 }
+      );
+    }
+
+    console.error("[EventRegistrationRoute] Registration error:", err);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  }
+}
+
+export async function DELETE(_req: NextRequest, { params }: RouteParams) {
+  try {
+    const user = await requireAuth();
+    const { slug } = params;
+
+    if (!slug) {
+      return NextResponse.json({ error: "Event slug is required" }, { status: 400 });
+    }
+
+    const result = await cancelRegistration(slug, user.id);
+
+    return NextResponse.json(
+      {
+        ok: true,
+        message: result.message,
+      },
+      { status: 200 }
+    );
+  } catch (err) {
+    if (err instanceof AuthError) {
+      return NextResponse.json({ error: err.message }, { status: 401 });
+    }
+    if (err instanceof EventNotFoundError || err instanceof RegistrationNotFoundError) {
+      return NextResponse.json({ error: err.message }, { status: 404 });
+    }
+    if (err instanceof CancellationUnavailableError) {
+      return NextResponse.json({ error: err.message }, { status: 409 });
+    }
+
+    console.error("[EventRegistrationRoute] Cancellation error:", err);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
