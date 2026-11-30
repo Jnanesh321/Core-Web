@@ -1,3 +1,4 @@
+
 import argon2 from "argon2";
 import {
   AnnouncementPriority,
@@ -8,6 +9,10 @@ import {
   ProjectStatus,
   RoleName,
 } from "@prisma/client";
+import {
+  technologySeeds,
+  projectSeeds,
+} from "./seed-data/projects";
 
 const prisma = new PrismaClient();
 
@@ -177,6 +182,70 @@ export async function seedBootstrapSuperAdmin() {
       joinedAt: new Date(),
     },
   });
+}
+
+// Issue #16: Seed technologies and projects using idempotent upserts
+export async function seedTechnologiesAndProjects() {
+  const technologyMap = new Map<string, string>();
+
+  for (const technology of technologySeeds) {
+    const record = await prisma.technology.upsert({
+      where: { slug: technology.slug },
+      update: { name: technology.name },
+      create: technology,
+      select: { id: true, slug: true },
+    });
+
+    technologyMap.set(record.slug, record.id);
+  }
+
+  for (const project of projectSeeds) {
+    const {
+      technologySlugs,
+      status,
+      approvalStatus,
+      ...projectData
+    } = project;
+
+    const record = await prisma.project.upsert({
+      where: { slug: project.slug },
+      update: {
+        ...projectData,
+        status: status as ProjectStatus,
+        approvalStatus: approvalStatus as ApprovalStatus,
+      },
+      create: {
+        ...projectData,
+        status: status as ProjectStatus,
+        approvalStatus: approvalStatus as ApprovalStatus,
+      },
+      select: { id: true },
+    });
+
+    for (const technologySlug of technologySlugs) {
+      const technologyId = technologyMap.get(technologySlug);
+
+      if (!technologyId) {
+        throw new Error(
+          `Technology not found for slug: ${technologySlug}`,
+        );
+      }
+
+      await prisma.projectTechnology.upsert({
+        where: {
+          projectId_technologyId: {
+            projectId: record.id,
+            technologyId,
+          },
+        },
+        update: {},
+        create: {
+          projectId: record.id,
+          technologyId,
+        },
+      });
+    }
+  }
 }
 
 export async function seedLaunchSampleContent() {
@@ -353,6 +422,7 @@ async function main() {
   await seedRoles();
   await seedDefaultSiteSettings();
   await seedBootstrapSuperAdmin();
+  await seedTechnologiesAndProjects();
   await seedLaunchSampleContent();
 }
 
