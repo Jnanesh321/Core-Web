@@ -28,6 +28,12 @@ import {
 } from "@/components/ui/LoadingSkeleton";
 
 import {
+  AnnouncementBanner,
+  type Announcement,
+} from "@/components/ui/AnnouncementBanner";
+import { AnnouncementBannerSkeleton } from "@/components/ui/AnnouncementBannerSkeleton";
+
+import {
   NoUpcomingEvents,
   NoProjects,
   NoPeople,
@@ -40,6 +46,45 @@ import { ErrorState } from "@/components/ui/ErrorState";
 export default function UIShowcasePage() {
   const [demoMessage, setDemoMessage] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const demoAnnouncements: Announcement[] = [
+  {
+    id: "demo-info",
+    message: "Registration is now open for the upcoming CoRE event!",
+    href: "/events",
+    type: "info",
+    publishedAt: new Date().toISOString(),
+  },
+  {
+    id: "demo-deadline",
+    message: "Project submission deadline is approaching. Submit your project soon!",
+    href: "/projects",
+    type: "deadline",
+    publishedAt: new Date().toISOString(),
+  },
+  {
+    id: "demo-success",
+    message: "Congratulations! The event registration has been completed successfully.",
+    type: "success",
+    publishedAt: new Date().toISOString(),
+  },
+];
+
+const longDemoAnnouncement: Announcement[] = [
+  {
+    id: "demo-long",
+    message:
+      "Important announcement: Registration for the upcoming technical event is open now. Please read all the event guidelines carefully, complete your registration before the deadline, and contact the organizing team if you have any questions.",
+    href: "/events",
+    type: "deadline",
+    publishedAt: new Date().toISOString(),
+  },
+];
+
+const singleDemoAnnouncement: Announcement[] = [
+  demoAnnouncements[0],
+];
+
+
 
   return (
     <main className="min-h-screen space-y-12 bg-canvas p-8 text-text-high">
@@ -418,6 +463,93 @@ export default function UIShowcasePage() {
           )}
         </div>
       </section>
+
+    {/* Announcement Banner */}
+<section className="space-y-6">
+  <h2 className="text-xl font-semibold">Announcement Banner</h2>
+
+  {/* Empty state */}
+  <div className="space-y-3">
+    <h3 className="text-lg font-medium">Empty State</h3>
+
+    <div className="rounded-xl border border-border-strong bg-surface p-5">
+      <AnnouncementBanner announcements={[]} />
+
+      <p className="text-sm text-text-muted">
+        No announcements are displayed when the list is empty.
+      </p>
+    </div>
+  </div>
+
+  {/* Single announcement */}
+  <div className="space-y-3">
+    <h3 className="text-lg font-medium">Single Announcement</h3>
+
+    <div className="overflow-hidden rounded-xl border border-border-strong">
+      <AnnouncementBanner
+        announcements={singleDemoAnnouncement}
+      />
+    </div>
+  </div>
+
+  {/* Three announcements */}
+  <div className="space-y-3">
+    <h3 className="text-lg font-medium">
+      Multiple Announcements
+    </h3>
+
+    <div className="overflow-hidden rounded-xl border border-border-strong">
+      <AnnouncementBanner
+        announcements={demoAnnouncements}
+        autoRotateMs={6000}
+      />
+    </div>
+
+    <p className="text-sm text-text-muted">
+      Includes info, deadline, and success announcements.
+      Use the arrows to navigate and the pause button to stop rotation.
+    </p>
+  </div>
+
+  {/* Long announcement */}
+  <div className="space-y-3">
+    <h3 className="text-lg font-medium">
+      Long Announcement
+    </h3>
+
+    <div className="overflow-hidden rounded-xl border border-border-strong">
+      <AnnouncementBanner
+        announcements={longDemoAnnouncement}
+      />
+    </div>
+
+    <p className="text-sm text-text-muted">
+      Check that long messages wrap properly on smaller screens,
+      including at 360px width.
+    </p>
+  </div>
+
+  {/* Skeleton */}
+  <div className="space-y-3">
+    <h3 className="text-lg font-medium">
+      Announcement Banner Skeleton
+    </h3>
+
+    <div className="overflow-hidden rounded-xl border border-border-strong">
+      <AnnouncementBannerSkeleton />
+    </div>
+  </div>
+
+  {/* Accessibility note */}
+  <p className="text-sm text-text-muted">
+    Auto-rotation pauses on hover and keyboard focus.
+    It is disabled when reduced motion is enabled.
+  </p>
+</section>
+
+
+
+
     </main>
   );
 }
