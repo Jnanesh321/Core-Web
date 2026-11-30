@@ -248,6 +248,7 @@ function FormFieldSection() {
     </section>
   );
 }
+import { EventCardSection } from "@/components/events/EventCardSection";
 
 export default function UIShowcasePage() {
   const [demoMessage, setDemoMessage] = useState("");
@@ -697,6 +698,7 @@ const singleDemoAnnouncement: Announcement[] = [
 
 
 
+      <EventCardSection />
     </main>
   );
 }
