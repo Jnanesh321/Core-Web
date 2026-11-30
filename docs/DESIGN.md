@@ -1,117 +1,116 @@
-# CoRE Design System & Guidelines
+# CoRE Design System & Visual Specification
 
-> **Project:** CoRE (Center of Research and Excellence) Platform  
-> **Frontend Co-Leads:** Madhura, Akshatha  
-> **Motto:** *"Demonstrating what we build, not just describing who we are."*
-
----
-
-## 🎨 1. Design Philosophy
-
-CoRE is a community of builders, problem solvers, and researchers. The website must immediately convey engineering craftsmanship, high aesthetic quality, and technical vibrancy.
-
-1. **Demonstration Over Description:** Show live projects, real repositories, interactive demos, and genuine achievements rather than stock photos or generic club slogans.
-2. **Premium & Modern Aesthetics:** Utilize refined dark-mode surfaces, curated harmonious color palettes, subtle glowing borders, and modern typography.
-3. **Purposeful Micro-Interactions:** Delight users with responsive hover states, smooth transitions, and live indicators. Motion must clarify hierarchy and enhance usability, never distract or delay.
-4. **Mobile-First Accessibility:** Most student visitors arrive via mobile devices (e.g., links shared on WhatsApp). Touch targets, form layouts, and navigation must feel effortless on small screens (down to 360px).
+> **Official Name:** Centre of Research Excellence (CoRE), VCET Puttur  
+> **Repository:** `core-vcet/Core-Web`  
+> **Reference Prototype:** `reference/core_vcet_platform_prototype.html` *(visual & flow contract)*  
+> **API Contract:** [`docs/API_REFERENCE.md`](./API_REFERENCE.md)
 
 ---
 
-## 🌈 2. Color Palette & Visual Tokens
+## 1. Core Aesthetic & Strict Monochrome Color Tokens
 
-The interface is built primarily on a sleek, dark canvas with vivid primary accents that denote energy, precision, and intelligence.
+CoRE uses a **strict monochrome** design language across both Dark (default) and Light themes. There are **zero color accents** (no cyan, blue, violet, emerald, amber, or rose) and **zero decorative glows, neon shadows, or background grids**.
 
-### Surface Colors
-- **Canvas / Background:** `#0B0F17` (Deep Obsidian Void)
-- **Surface Level 1 (Cards, Modals):** `#111827` (Rich Navy Slate)
-- **Surface Level 2 (Hover states, elevated cards):** `#1E293B` (Muted Slate)
-- **Border / Divider:** `#1F2937` / `#374151` (Subtle dark strokes)
-- **Glassmorphism Backdrop:** `rgba(17, 24, 39, 0.75)` with `backdrop-filter: blur(12px)`
+### Theme CSS Variables (`:root` & `html.light`)
 
-### Brand & Accent Colors
-- **Primary Accent (Cyan / Electric Blue):** `#06B6D4` / `#3B82F6` — Used for primary CTAs, links, and key highlights.
-- **Secondary Accent (Violet / Purple):** `#8B5CF6` / `#A855F7` — Used in gradient pairings, badges, and flagship event accents.
-- **Success:** `#10B981` (Emerald) — Live statuses, confirmed registrations, completed projects.
-- **Warning:** `#F59E0B` (Amber) — Upcoming deadlines, pending review, draft states.
-- **Danger / Error:** `#EF4444` (Rose / Red) — Registration closed, errors, destructive actions.
+| Token | Dark Theme (`:root`, Default) | Light Theme (`html.light`) | Usage |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `#050505` | `#FFFFFF` | Primary page canvas |
+| `--bg2` | `#101010` | `#F7F7F8` | Subtle secondary surface, tags, announcement strip |
+| `--card` | `#141414` | `#F2F3F5` | Card & modal surface |
+| `--card-hover` | `#1A1A1A` | `#E9EAEF` | Card / row hover surface |
+| `--elev` | `#242424` | `#E2E4E9` | Elevated badges, avatar placeholders |
+| `--text` | `#FFFFFF` | `#0A0A0A` | Primary headings, active states, focus ring |
+| `--text2` | `#BDBDBD` | `#404040` | Body copy, descriptions |
+| `--text3` | `#888888` | `#666666` | Muted metadata, captions |
+| `--div` | `#222222` | `#E2E4E8` | Thin `1px` section dividers & row borders |
+| `--line` | `#333333` | `#D0D3D9` | Card & input borders |
+| `--accent` | `#FFFFFF` | `#0A0A0A` | High-contrast monochrome emphasis |
+| `--accent-contrast` | `#050505` | `#FFFFFF` | Text on monochrome accent surface |
+| `--btn-primary-bg` | `#FFFFFF` | `#0A0A0A` | Solid primary CTA background |
+| `--btn-primary-text` | `#050505` | `#FFFFFF` | Solid primary CTA text |
+| `--nav-bg` | `rgba(5, 5, 5, 0.94)` | `rgba(255, 255, 255, 0.96)` | Sticky frosted navbar (`backdrop-filter: blur(12px)`) |
 
-### Typography Colors
-- **Text High-Contrast (Headings):** `#F9FAFB` (98% lightness)
-- **Text Body / Secondary:** `#D1D5DB` (Tailwind Gray-300)
-- **Text Muted / Tertiary:** `#9CA3AF` (Tailwind Gray-400)
-- **Text Disabled:** `#4B5563` (Tailwind Gray-600)
-
----
-
-## 🔤 3. Typography Hierarchy
-
-We utilize clean geometric sans-serif typefaces such as **Inter**, **Geist**, or **Outfit**.
-
-| Element | Size (Desktop / Mobile) | Weight | Line Height | Usage |
-|---|---|---|---|---|
-| **Display 1** | 3.5rem (56px) / 2.25rem (36px) | 800 (Extrabold) | 1.1 | Hero headline, flagship event banners |
-| **Heading 1** | 2.5rem (40px) / 1.875rem (30px) | 700 (Bold) | 1.2 | Page titles (Projects, Events, People) |
-| **Heading 2** | 1.75rem (28px) / 1.5rem (24px) | 600 (Semibold) | 1.3 | Major section titles, card group headings |
-| **Heading 3** | 1.25rem (20px) / 1.125rem (18px) | 600 (Semibold) | 1.4 | Card headers, modal titles |
-| **Body Large** | 1.125rem (18px) / 1rem (16px) | 400 (Regular) | 1.6 | Hero lead paragraphs, project summaries |
-| **Body Regular** | 1rem (16px) / 0.9375rem (15px) | 400 (Regular) | 1.5 | Standard text, descriptions, articles |
-| **Small / Meta** | 0.875rem (14px) / 0.8125rem (13px) | 500 (Medium) | 1.4 | Badges, date tags, category chips |
-| **Code / Monospace** | 0.875rem (14px) | 400 (Regular) | 1.5 | Code snippets, tech tags, commit hashes |
+### Expressing Status Without Color
+Status, urgency, and selection states are communicated strictly through **font weight**, **filled vs. outlined monochrome pills**, **borders**, **opacity**, and **icons**:
+- **Open / Active / Selected:** Filled high-contrast pill (`bg-[var(--text)] text-[var(--bg)] border-[var(--text)]`).
+- **Closed / Completed / Draft / Inactive:** Outlined muted pill (`bg-[var(--bg2)] text-[var(--text3)] border-[var(--line)]`), with disabled CTAs at `opacity-40 cursor-not-allowed`.
 
 ---
 
-## 🧩 4. Core Components & Patterns
+## 2. Typography Hierarchy & Strict Usage Guardrails
 
-### 4.1 Buttons & Interactive Elements
-- **Primary Button:** Gradient background (`linear-gradient(to right, #06B6D4, #3B82F6)`), crisp white text, subtle hover lift (`translate-y-[-1px]`) and soft glow shadow.
-- **Secondary / Ghost Button:** Transparent background, `1px solid #374151` border, hover background `rgba(255, 255, 255, 0.05)`.
-- **Minimum Touch Target:** 44px × 44px on mobile screens.
+Three typefaces work together with strict boundaries:
 
-### 4.2 Cards
-- **Project Card:**
-  - Cover screenshot or media preview with 16:9 aspect ratio.
-  - Category badge in top corner.
-  - Project title, concise 2-line summary.
-  - Tech chips (React, PyTorch, Docker, etc.).
-  - Action buttons: If live deployment exists, prominent **"Open Live"** button; alongside secondary **"GitHub"** icon link.
-- **Event Card:**
-  - Event date pill (e.g., `OCT 24`).
-  - Status badge: `Registration Open`, `Upcoming`, `Completed`.
-  - Title, venue / time, short description.
-  - Quick register CTA button with capacity counter.
+| Token / Class | Font Stack | Usage Rules |
+| :--- | :--- | :--- |
+| `--font-sans` (`font-sans`) | `'Inter', system-ui, sans-serif` | **Default everywhere:** body copy (`15px` base, `line-height: 1.6`, minimum `14px` for readable prose), navigation links, buttons, form labels/inputs, card descriptions, and outlined second lines of headings. |
+| `--font-mono` (`font-mono`) | `'JetBrains Mono', monospace` | **Strictly constrained:** dates, seat counts, live metric numbers, rank/position counters, tech stack chips, and audit log timestamps/action tags. **Never** use on nav items, headings, buttons, or paragraphs. |
+| `--font-display` (`.font-display`) | `'Pixelify Sans', 'Press Start 2P', 'Courier New', monospace` *(TODO: replace with official font if supplied)* | **Strictly >= 24px (`text-2xl`+)** with `text-rendering: optimizeSpeed; font-feature-settings: 'liga' 0; -webkit-font-smoothing: none;`. |
 
-### 4.3 Form Inputs
-- Rounded-lg styling (`border: 1px solid #374151`, background: `#111827`).
-- Active focus state: `#3B82F6` border with 3px focus ring (`ring-blue-500/20`).
-- Clear visual inline validation states with descriptive error text beneath input fields.
-
-### 4.4 Empty & Loading States
-- Never leave a section blank when data is absent.
-- **Empty State:** Clean illustrative icon + friendly, actionable text (e.g., *"No upcoming events scheduled right now. Browse our past event archives or submit a project idea!"*).
-- **Loading State:** Shimmer skeleton placeholders matching exact layout dimensions.
+### `Pixelify Sans` (`.font-display`) Allowlist & Denylist
+- **Allowed ONLY on:**
+  1. Header wordmark (`core` at `24px`)
+  2. Hero primary wordmark (`core` at `36px–72px`, paired with `VCET` in `Inter`)
+  3. One-word section header Line 1 keywords (`FEATURED`, `UPCOMING`, `COMMUNITY`, `PROJECTS`, `EVENTS`, `PEOPLE`, `LEADERBOARD`, `RECOGNITION`, `GALLERY`, `ABOUT`, `JOIN`, `ADMIN`)
+  4. Community Lead names in the People scroller and Member modal (`>= 24px`)
+  5. Leaderboard Top-3 podium rank badges & column numerals (`#1`, `1`, `#2`, `2`, `#3`, `3`)
+- **Forbidden on:** Body paragraphs, navigation links, buttons, form controls, multi-word headings, event titles, dense directory/table rows, or any text `< 24px`.
 
 ---
 
-## 🎬 5. Motion, Transitions & Micro-Animations
+## 3. Layout Grammar & Component Patterns
 
-- **Transitions:** Standard transitions use `cubic-bezier(0.4, 0, 0.2, 1)` with durations between `150ms` and `250ms`.
-- **Hover Effects:** Subtle scaling (`scale-[1.02]`) and border luminescence on cards.
-- **Reduced Motion Support:** Always respect user system preferences:
-  ```css
-  @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-  ```
+### 3.1 Oversized Two-Line Section Header Pattern
+Used consistently at the top of every view and major Home section:
+- **Line 1:** Single uppercase keyword in `.font-display` (`text-3xl sm:text-5xl lg:text-6xl`, solid `var(--text)`).
+- **Line 2:** Secondary descriptor in `Inter` with `.text-outline` (`-webkit-text-stroke: 1.5px var(--text); color: transparent;`).
+- **Rule & Right Metadata:** Full-width `1px` bottom border (`border-[var(--div)]`), paired on the right with a concise 1-sentence description and an `"ALL <SECTION> →"` navigation button (`min-h-[44px]`).
+
+### 3.2 Varied-Density Section Layouts
+Avoid repeating identical card grids across sections:
+- **Home Hero:** `12-column` split — left: `core VCET` wordmark, scroll-typing tagline (`"Built by CoRE, for CoRE."`), intro paragraph, and primary/secondary CTAs; right: oversized CoRE emblem inside a slow dashed orbiting ring (`.emblem-orbit`) above a `4:3` real team photo slot (`[Photo here: team at work]`) with a next-event caption strip.
+- **Projects:** `1` large `12-column` Featured System hero card (`16:9` cover slot, lead avatar slot, max `4` tech chips + `+N` overflow, Live/Repo/Specs CTAs) followed by **compact horizontal list rows** for remaining systems.
+- **Events:**
+  - *Home:* Vertical **timeline rows** with monospace date pillar (`MAR` / `14`), wrapping title (never truncated), type tag (`Workshop` / `Hackathon` / `Talk`), audience tag (`VCET Only` / `Open to all`), status pill (`OPEN` / `CLOSED` / `COMPLETED`), seat count (`[registered / capacity seats]`), and disabled `"Registration Closed"` button when closed.
+  - *Events Page:* `16:9` poster-first cards with full wrapping titles, venue/team/seat metadata, and schedule/rules modal trigger.
+- **People:**
+  - *Scroller:* Horizontal `scroll-snap` (`snap-x mandatory`) `4:5` portrait cards (`[Photo here: 4:5 portrait]`), keyboard operable (`tabindex="0"`), with visible `44px` Previous/Next buttons and a `"1 / N"` position indicator (zero overlapping coverflow).
+  - *Directory:* Dense single-column divided rows (`border-b border-[var(--div)]`) showing initials/avatar, full name, role, batch, up to `3` skill chips, GitHub handle, and contribution count.
+- **Grayscale Media Treatment:** All photo slots and images (`.core-photo`, `.photo-slot`) render in monochrome (`filter: grayscale(1)`) by default and transition smoothly (`250ms ease`) to full color (`filter: grayscale(0)`) on hover or focus.
 
 ---
 
-## ♿ 6. Accessibility & Inclusivity (WCAG 2.1 AA)
+## 4. View-by-View & Modal Inventory (Mapped to Live APIs)
 
-- **Color Contrast:** Minimum 4.5:1 ratio for normal body copy and 3:1 for large display headers against their backgrounds.
-- **Focus Rings:** Visible, high-contrast keyboard focus indicators (`outline` or `ring`) on all interactive items.
-- **Alt Text:** Mandatory meaningful descriptive `alt` text for all screenshots, gallery photos, and member avatars.
-- **Semantic HTML:** Structure documents with single `<h1>`, proper heading nesting (`<h2>` - `<h4>`), `<main>`, `<nav>`, `<article>`, and `<aside>`.
+| Route / Modal | UI Features & Controls | Live Backend Endpoint(s) |
+| :--- | :--- | :--- |
+| **`#home`** | Hero, live announcements strip, 4-stat DB counter strip, featured project + compact rows, upcoming events timeline, leads scroller | `GET /api/announcements`, `GET /api/projects`, `GET /api/events`, `GET /api/members`, `GET /api/settings` |
+| **`#projects`** | Domain filter tabs, search input, featured hero, compact project rows | `GET /api/projects`, `GET /api/projects/[slug]` |
+| **`#events`** | Series filter tabs, `16:9` poster cards, seat counts, open/closed registration state | `GET /api/events`, `GET /api/events/[slug]`, `POST /api/events/[slug]/register`, `GET /api/me/registrations` |
+| **`#people`** | `4:5` portrait `scroll-snap` scroller + dense searchable directory | `GET /api/members` / `GET /api/people`, `GET /api/people/[id]` |
+| **`#leaderboard`** *(Concept)* | Opt-in privacy notice, category & semester filters, monochrome Top-3 podium, semantic `<table>` | *(Concept preview — future v1.1 contribution aggregator)* |
+| **`#achievements`** | Verified award cards with `16:9` certificate slot, issuer/year, team attribution | `GET /api/achievements` |
+| **`#gallery`** | `16:9` grayscale-to-color album/photo grid | `GET /api/gallery` |
+| **`#about`** | Scroll-typing mission statement, 4 engineering pillars, 2024–2026 milestone timeline | `GET /api/settings` + static copy |
+| **`#join`** | Recruitment status gate (`joinOpen`), thumb-friendly builder application form | `GET /api/settings`, `POST /api/join` (or `/api/membership/apply`), `GET /api/join` |
+| **`#admin`** | 4-tab Admin Control Panel: Applications Queue, CoRExchange Logger, Events & Capacity Manager, Site Settings (`joinOpen`) & Audit Log | `GET/PATCH /api/admin/applications*`, `POST/PATCH /api/admin/events*`, `PATCH /api/admin/settings`, `GET /api/admin/audit-logs`, `GET/PATCH /api/admin/members*`, `POST /api/admin/media/upload` |
+| **Modals** | `Project` (specs/stack), `Event` (schedule/rules), `Registration` (form + QR pass), `Member` (bio/skills/projects/GitHub), `Gallery` (lightbox) | Backed by single-item `GET` and `POST /api/events/[slug]/register` |
+
+---
+
+## 5. Motion, Theme Toggle & Accessibility Contract (WCAG 2.1 AA)
+
+1. **Theme Persistence & Zero Flash:**
+   - An early inline `<script>` in `<head>` reads `localStorage.getItem('core_theme')` and sets `.dark` (default) or `.light` on `<html>` before first paint.
+   - `toggleTheme()` updates `html` classes, persists to `localStorage`, and syncs `aria-pressed` across all `.theme-toggle-btn` buttons.
+2. **One-Shot Scroll Typing (`IntersectionObserver`):**
+   - Hero tagline and About mission intro start visually empty inside a height-reserved container (`min-h-[2.5rem]` / `min-h-[5rem]`) with a full `<span class="sr-only">` / `aria-label` copy in the DOM.
+   - On first intersection (`threshold: 0.05`), text types once at `~25ms/char` with no blinking cursor and no looping.
+3. **Reduced Motion (`prefers-reduced-motion: reduce`):**
+   - Scroll-typing immediately renders the complete string on load; `.emblem-orbit` and all CSS animations/transitions are disabled.
+4. **Keyboard, Focus & Touch Targets:**
+   - **Minimum Tap Target:** `44px × 44px` (`min-h-[44px] min-w-[44px]`) for all buttons, nav controls, and mobile form inputs.
+   - **Focus Ring:** High-contrast `:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }`.
+   - **Modal Focus Trap (`trapFocus`):** Opening any modal saves `document.activeElement`, moves focus inside `#modal-box`, cycles `Tab` / `Shift+Tab` within focusable modal children, locks body scroll, closes on `Escape` or backdrop click, and restores focus to the triggering element on close.
+   - **Contrast & Text Floor:** Minimum `4.5:1` contrast in both Dark and Light themes; `14px+` body prose (`12px` minimum for small tags/metadata).
