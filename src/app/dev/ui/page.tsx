@@ -1,16 +1,19 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import {
+  Activity,
   ArrowRight,
+  Award,
   Check,
   Clock,
-  Plus,
-  X,
-  Search,
   FolderOpen,
+  Layers,
+  Plus,
+  Search,
+  Users,
+  X,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -19,6 +22,7 @@ import { Input, Textarea, Select, FormField } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StatCard } from "@/components/ui/StatCard";
 import { useToast } from "@/components/ui/ToastProvider";
 import { contactSchema } from "@/types/forms";
 import { useZodForm } from "@/lib/forms/useZodForm";
@@ -302,6 +306,17 @@ const singleDemoAnnouncement: Announcement[] = [
         </p>
       </header>
 
+      {/* StatCard */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">StatCard</h2>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <StatCard label="Active Projects" value={0} icon={Layers} />
+          <StatCard label="Events Hosted" value={42} icon={Award} suffix="+" />
+          <StatCard label="Community Reach" value={12450} icon={Users} />
+          <StatCard label="Loading Metric" value={0} icon={Activity} loading />
+        </div>
+      </section>
       <ToastSection />
 
       <FormFieldSection />
