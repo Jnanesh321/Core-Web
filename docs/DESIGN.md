@@ -1,127 +1,116 @@
-# CoRE Design System & Website Guidelines
+# CoRE Design System & Visual Specification
 
-> **Project:** CoRE (Center of Research and Excellence) Platform  
-> **Design direction:** Clean, linear, and quietly confident — inspired by the clarity and usability of Notion.  
-> **Typography:** JetBrains Mono
+> **Official Name:** Centre of Research Excellence (CoRE), VCET Puttur  
+> **Repository:** `core-vcet/Core-Web`  
+> **Reference Prototype:** `reference/core_vcet_platform_prototype.html` *(visual & flow contract)*  
+> **API Contract:** [`docs/API_REFERENCE.md`](./API_REFERENCE.md)
 
-## 1. Design principles
+---
 
-1. **Content first:** Keep pages focused on projects, events, people, and research. Use clear headings and concise copy instead of decorative filler.
-2. **Quiet interfaces:** Favor open space, fine dividers, restrained surfaces, and consistent alignment. Avoid gradients, glow effects, heavy shadows, and unnecessary decoration.
-3. **Predictable structure:** Use familiar navigation, readable page hierarchy, and consistent component behavior throughout the site.
-4. **Responsive by default:** Make layouts work from 360px mobile screens upward. Keep controls comfortable to tap and content easy to scan at every width.
-5. **Accessible interaction:** Preserve visible focus, sufficient contrast, semantic structure, and reduced-motion preferences.
+## 1. Core Aesthetic & Strict Monochrome Color Tokens
 
-## 2. Color system
+CoRE uses a **strict monochrome** design language across both Dark (default) and Light themes. There are **zero color accents** (no cyan, blue, violet, emerald, amber, or rose) and **zero decorative glows, neon shadows, or background grids**.
 
-Use the neutral palette below as the complete visual foundation. Apply colors through semantic roles rather than choosing arbitrary values in individual components.
+### Theme CSS Variables (`:root` & `html.light`)
 
-### Neutral palette
+| Token | Dark Theme (`:root`, Default) | Light Theme (`html.light`) | Usage |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `#050505` | `#FFFFFF` | Primary page canvas |
+| `--bg2` | `#101010` | `#F7F7F8` | Subtle secondary surface, tags, announcement strip |
+| `--card` | `#141414` | `#F2F3F5` | Card & modal surface |
+| `--card-hover` | `#1A1A1A` | `#E9EAEF` | Card / row hover surface |
+| `--elev` | `#242424` | `#E2E4E9` | Elevated badges, avatar placeholders |
+| `--text` | `#FFFFFF` | `#0A0A0A` | Primary headings, active states, focus ring |
+| `--text2` | `#BDBDBD` | `#404040` | Body copy, descriptions |
+| `--text3` | `#888888` | `#666666` | Muted metadata, captions |
+| `--div` | `#222222` | `#E2E4E8` | Thin `1px` section dividers & row borders |
+| `--line` | `#333333` | `#D0D3D9` | Card & input borders |
+| `--accent` | `#FFFFFF` | `#0A0A0A` | High-contrast monochrome emphasis |
+| `--accent-contrast` | `#050505` | `#FFFFFF` | Text on monochrome accent surface |
+| `--btn-primary-bg` | `#FFFFFF` | `#0A0A0A` | Solid primary CTA background |
+| `--btn-primary-text` | `#050505` | `#FFFFFF` | Solid primary CTA text |
+| `--nav-bg` | `rgba(5, 5, 5, 0.94)` | `rgba(255, 255, 255, 0.96)` | Sticky frosted navbar (`backdrop-filter: blur(12px)`) |
 
-| Name | HEX | Name | HEX |
-|---|---|---|---|
-| Absolute Black | `#000000` | Neutral Grey | `#858585` |
-| Obsidian | `#050505` | Silver | `#A3A3A3` |
-| Carbon | `#101010` | Aluminium | `#BDBDBD` |
-| Graphite | `#1A1A1A` | Platinum | `#D4D4D4` |
-| Charcoal | `#292929` | Mist | `#E8E8E8` |
-| Gunmetal | `#404040` | Off-White | `#F5F5F5` |
-| Slate | `#666666` | Pure White | `#FFFFFF` |
+### Expressing Status Without Color
+Status, urgency, and selection states are communicated strictly through **font weight**, **filled vs. outlined monochrome pills**, **borders**, **opacity**, and **icons**:
+- **Open / Active / Selected:** Filled high-contrast pill (`bg-[var(--text)] text-[var(--bg)] border-[var(--text)]`).
+- **Closed / Completed / Draft / Inactive:** Outlined muted pill (`bg-[var(--bg2)] text-[var(--text3)] border-[var(--line)]`), with disabled CTAs at `opacity-40 cursor-not-allowed`.
 
-### Semantic roles
+---
 
-| Role | Dark — Obsidian | Light — Swiss Editorial |
-|---|---|---|
-| Background | `#050505` | `#FFFFFF` |
-| Secondary background | `#101010` | `#F5F5F5` |
-| Card | `#1A1A1A` | `#F0F0F0` |
-| Elevated surface | `#242424` | `#E8E8E8` |
-| Primary text | `#FFFFFF` | `#050505` |
-| Secondary text | `#BDBDBD` | `#404040` |
-| Tertiary text | `#A3A3A3` | `#666666` |
-| Dividers | `#292929` | `#D4D4D4` |
-| Borders | `#404040` | `#BDBDBD` |
+## 2. Typography Hierarchy & Strict Usage Guardrails
 
-Use the theme roles consistently across the site. Keep surfaces flat; use a subtle border or divider to establish hierarchy rather than a shadow. The light theme's card and elevated surface values are `#F0F0F0` and `#E8E8E8` respectively.
+Three typefaces work together with strict boundaries:
 
-## 3. Typography
+| Token / Class | Font Stack | Usage Rules |
+| :--- | :--- | :--- |
+| `--font-sans` (`font-sans`) | `'Inter', system-ui, sans-serif` | **Default everywhere:** body copy (`15px` base, `line-height: 1.6`, minimum `14px` for readable prose), navigation links, buttons, form labels/inputs, card descriptions, and outlined second lines of headings. |
+| `--font-mono` (`font-mono`) | `'JetBrains Mono', monospace` | **Strictly constrained:** dates, seat counts, live metric numbers, rank/position counters, tech stack chips, and audit log timestamps/action tags. **Never** use on nav items, headings, buttons, or paragraphs. |
+| `--font-display` (`.font-display`) | `'Pixelify Sans', 'Press Start 2P', 'Courier New', monospace` *(TODO: replace with official font if supplied)* | **Strictly >= 24px (`text-2xl`+)** with `text-rendering: optimizeSpeed; font-feature-settings: 'liga' 0; -webkit-font-smoothing: none;`. |
 
-Use **JetBrains Mono** throughout the interface, including headings, body copy, labels, and controls. Provide a monospace fallback if the font cannot load. Keep the typographic hierarchy clear through size, weight, and spacing rather than mixing typefaces or relying on all-caps text.
+### `Pixelify Sans` (`.font-display`) Allowlist & Denylist
+- **Allowed ONLY on:**
+  1. Header wordmark (`core` at `24px`)
+  2. Hero primary wordmark (`core` at `36px–72px`, paired with `VCET` in `Inter`)
+  3. One-word section header Line 1 keywords (`FEATURED`, `UPCOMING`, `COMMUNITY`, `PROJECTS`, `EVENTS`, `PEOPLE`, `LEADERBOARD`, `RECOGNITION`, `GALLERY`, `ABOUT`, `JOIN`, `ADMIN`)
+  4. Community Lead names in the People scroller and Member modal (`>= 24px`)
+  5. Leaderboard Top-3 podium rank badges & column numerals (`#1`, `1`, `#2`, `2`, `#3`, `3`)
+- **Forbidden on:** Body paragraphs, navigation links, buttons, form controls, multi-word headings, event titles, dense directory/table rows, or any text `< 24px`.
 
-| Element | Desktop | Mobile | Weight | Line height |
-|---|---:|---:|---:|---:|
-| Display | `2.5rem` / 40px | `2rem` / 32px | 600–700 | 1.15 |
-| Heading 1 | `2rem` / 32px | `1.75rem` / 28px | 600 | 1.25 |
-| Heading 2 | `1.5rem` / 24px | `1.25rem` / 20px | 600 | 1.3 |
-| Heading 3 | `1.125rem` / 18px | `1rem` / 16px | 600 | 1.4 |
-| Body | `0.9375rem` / 15px | `0.9375rem` / 15px | 400 | 1.6 |
-| Small / metadata | `0.8125rem` / 13px | `0.8125rem` / 13px | 400–500 | 1.5 |
+---
 
-Keep paragraphs comfortably readable and limit long-form text to a moderate line length. Use weight sparingly so that headings and actions remain distinct.
+## 3. Layout Grammar & Component Patterns
 
-## 4. Layout and spacing
+### 3.1 Oversized Two-Line Section Header Pattern
+Used consistently at the top of every view and major Home section:
+- **Line 1:** Single uppercase keyword in `.font-display` (`text-3xl sm:text-5xl lg:text-6xl`, solid `var(--text)`).
+- **Line 2:** Secondary descriptor in `Inter` with `.text-outline` (`-webkit-text-stroke: 1.5px var(--text); color: transparent;`).
+- **Rule & Right Metadata:** Full-width `1px` bottom border (`border-[var(--div)]`), paired on the right with a concise 1-sentence description and an `"ALL <SECTION> →"` navigation button (`min-h-[44px]`).
 
-- Use a consistent spacing scale based on 4px: `4`, `8`, `12`, `16`, `24`, `32`, `48`, and `64px`.
-- Align page titles, section content, and navigation to a shared content grid.
-- Keep the main reading column focused; allow wider layouts for project galleries and dashboards only when the content benefits from them.
-- Prefer simple columns and responsive grids. Collapse multi-column layouts to one column on narrow screens without changing content order.
-- Use generous page-level whitespace and compact, consistent spacing within related controls and groups.
-- Separate sections with whitespace and a 1px divider; do not box every group of content.
+### 3.2 Varied-Density Section Layouts
+Avoid repeating identical card grids across sections:
+- **Home Hero:** `12-column` split — left: `core VCET` wordmark, scroll-typing tagline (`"Built by CoRE, for CoRE."`), intro paragraph, and primary/secondary CTAs; right: oversized CoRE emblem inside a slow dashed orbiting ring (`.emblem-orbit`) above a `4:3` real team photo slot (`[Photo here: team at work]`) with a next-event caption strip.
+- **Projects:** `1` large `12-column` Featured System hero card (`16:9` cover slot, lead avatar slot, max `4` tech chips + `+N` overflow, Live/Repo/Specs CTAs) followed by **compact horizontal list rows** for remaining systems.
+- **Events:**
+  - *Home:* Vertical **timeline rows** with monospace date pillar (`MAR` / `14`), wrapping title (never truncated), type tag (`Workshop` / `Hackathon` / `Talk`), audience tag (`VCET Only` / `Open to all`), status pill (`OPEN` / `CLOSED` / `COMPLETED`), seat count (`[registered / capacity seats]`), and disabled `"Registration Closed"` button when closed.
+  - *Events Page:* `16:9` poster-first cards with full wrapping titles, venue/team/seat metadata, and schedule/rules modal trigger.
+- **People:**
+  - *Scroller:* Horizontal `scroll-snap` (`snap-x mandatory`) `4:5` portrait cards (`[Photo here: 4:5 portrait]`), keyboard operable (`tabindex="0"`), with visible `44px` Previous/Next buttons and a `"1 / N"` position indicator (zero overlapping coverflow).
+  - *Directory:* Dense single-column divided rows (`border-b border-[var(--div)]`) showing initials/avatar, full name, role, batch, up to `3` skill chips, GitHub handle, and contribution count.
+- **Grayscale Media Treatment:** All photo slots and images (`.core-photo`, `.photo-slot`) render in monochrome (`filter: grayscale(1)`) by default and transition smoothly (`250ms ease`) to full color (`filter: grayscale(0)`) on hover or focus.
 
-## 5. Components and interaction patterns
+---
 
-### Navigation
+## 4. View-by-View & Modal Inventory (Mapped to Live APIs)
 
-Use a compact, predictable navigation with clear current-page indication. On mobile, keep primary navigation easy to reach and avoid overcrowding the header. Use text labels for essential destinations.
+| Route / Modal | UI Features & Controls | Live Backend Endpoint(s) |
+| :--- | :--- | :--- |
+| **`#home`** | Hero, live announcements strip, 4-stat DB counter strip, featured project + compact rows, upcoming events timeline, leads scroller | `GET /api/announcements`, `GET /api/projects`, `GET /api/events`, `GET /api/members`, `GET /api/settings` |
+| **`#projects`** | Domain filter tabs, search input, featured hero, compact project rows | `GET /api/projects`, `GET /api/projects/[slug]` |
+| **`#events`** | Series filter tabs, `16:9` poster cards, seat counts, open/closed registration state | `GET /api/events`, `GET /api/events/[slug]`, `POST /api/events/[slug]/register`, `GET /api/me/registrations` |
+| **`#people`** | `4:5` portrait `scroll-snap` scroller + dense searchable directory | `GET /api/members` / `GET /api/people`, `GET /api/people/[id]` |
+| **`#leaderboard`** *(Concept)* | Opt-in privacy notice, category & semester filters, monochrome Top-3 podium, semantic `<table>` | *(Concept preview — future v1.1 contribution aggregator)* |
+| **`#achievements`** | Verified award cards with `16:9` certificate slot, issuer/year, team attribution | `GET /api/achievements` |
+| **`#gallery`** | `16:9` grayscale-to-color album/photo grid | `GET /api/gallery` |
+| **`#about`** | Scroll-typing mission statement, 4 engineering pillars, 2024–2026 milestone timeline | `GET /api/settings` + static copy |
+| **`#join`** | Recruitment status gate (`joinOpen`), thumb-friendly builder application form | `GET /api/settings`, `POST /api/join` (or `/api/membership/apply`), `GET /api/join` |
+| **`#admin`** | 4-tab Admin Control Panel: Applications Queue, CoRExchange Logger, Events & Capacity Manager, Site Settings (`joinOpen`) & Audit Log | `GET/PATCH /api/admin/applications*`, `POST/PATCH /api/admin/events*`, `PATCH /api/admin/settings`, `GET /api/admin/audit-logs`, `GET/PATCH /api/admin/members*`, `POST /api/admin/media/upload` |
+| **Modals** | `Project` (specs/stack), `Event` (schedule/rules), `Registration` (form + QR pass), `Member` (bio/skills/projects/GitHub), `Gallery` (lightbox) | Backed by single-item `GET` and `POST /api/events/[slug]/register` |
 
-### Buttons and links
+---
 
-- **Primary action:** High-contrast text on a theme-appropriate neutral surface, with a clear label and restrained border treatment.
-- **Secondary action:** Plain text or an outlined button; use only when it is visually distinct from the primary action.
-- **Links:** Underline on hover and retain a visible keyboard focus indicator. Do not rely on color alone to identify links.
-- Provide a minimum 44 × 44px interactive target on touch screens.
-- Use consistent hover, pressed, disabled, and focus states; do not use glow or scaling effects.
+## 5. Motion, Theme Toggle & Accessibility Contract (WCAG 2.1 AA)
 
-### Cards and lists
-
-Use cards only when content needs grouping or a distinct action. Keep cards flat, with a subtle border or surface contrast, and use consistent padding. For lists, prefer clean rows with aligned labels, metadata, and dividers.
-
-- **Project:** Title, concise summary, relevant technology labels, and clear links to the live project or repository when available.
-- **Event:** Title, date, status, concise details, and a registration action when registration is available.
-- Keep metadata secondary to the title and primary content. Avoid decorative badges that do not communicate useful information.
-
-### Forms
-
-Use plainly labeled fields with a visible border and a clear focus state. Keep validation messages adjacent to the relevant field and explain how to resolve an error. Disabled and required states must be communicated in text as well as visually.
-
-### Empty and loading states
-
-Explain what is missing and provide a useful next action where possible. Loading placeholders should match the final content's layout and must not flash or animate excessively.
-
-## 6. Motion
-
-Motion should provide feedback, not decoration. Use brief transitions for state changes and avoid parallax, looping animation, large movement, or animated page transitions. Respect system motion preferences:
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
-
-## 7. Accessibility
-
-Target WCAG 2.1 AA. Maintain at least 4.5:1 contrast for normal text and 3:1 for large text and meaningful interface graphics. Check each semantic text/surface pairing in both themes.
-
-- Use semantic landmarks and a logical heading order, with one page-level `<h1>`.
-- Make all functionality keyboard-accessible and provide a visible focus indicator.
-- Give informative images meaningful alternative text; use empty alternative text for decorative images.
-- Do not use color as the only way to communicate status, errors, or selection.
-- Give form controls persistent, programmatic labels and associate errors with their fields.
-- Support zoom and reflow on small screens without hiding content or requiring horizontal scrolling.
+1. **Theme Persistence & Zero Flash:**
+   - An early inline `<script>` in `<head>` reads `localStorage.getItem('core_theme')` and sets `.dark` (default) or `.light` on `<html>` before first paint.
+   - `toggleTheme()` updates `html` classes, persists to `localStorage`, and syncs `aria-pressed` across all `.theme-toggle-btn` buttons.
+2. **One-Shot Scroll Typing (`IntersectionObserver`):**
+   - Hero tagline and About mission intro start visually empty inside a height-reserved container (`min-h-[2.5rem]` / `min-h-[5rem]`) with a full `<span class="sr-only">` / `aria-label` copy in the DOM.
+   - On first intersection (`threshold: 0.05`), text types once at `~25ms/char` with no blinking cursor and no looping.
+3. **Reduced Motion (`prefers-reduced-motion: reduce`):**
+   - Scroll-typing immediately renders the complete string on load; `.emblem-orbit` and all CSS animations/transitions are disabled.
+4. **Keyboard, Focus & Touch Targets:**
+   - **Minimum Tap Target:** `44px × 44px` (`min-h-[44px] min-w-[44px]`) for all buttons, nav controls, and mobile form inputs.
+   - **Focus Ring:** High-contrast `:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }`.
+   - **Modal Focus Trap (`trapFocus`):** Opening any modal saves `document.activeElement`, moves focus inside `#modal-box`, cycles `Tab` / `Shift+Tab` within focusable modal children, locks body scroll, closes on `Escape` or backdrop click, and restores focus to the triggering element on close.
+   - **Contrast & Text Floor:** Minimum `4.5:1` contrast in both Dark and Light themes; `14px+` body prose (`12px` minimum for small tags/metadata).
