@@ -9,27 +9,41 @@
 
 ## 1. Core Aesthetic & Strict Monochrome Color Tokens
 
-CoRE uses a **strict monochrome** design language across both Dark (default) and Light themes. There are **zero color accents** (no cyan, blue, violet, emerald, amber, or rose) and **zero decorative glows, neon shadows, or background grids**.
+CoRE uses the **neutral monochrome palette below** across both Dark (default) and Light themes. There are **zero color accents** (no cyan, blue, violet, emerald, amber, or rose) and **zero decorative glows, neon shadows, or background grids**. Apply colors through semantic roles rather than choosing arbitrary values in individual components.
+
+### Neutral palette
+
+| Name | HEX | Name | HEX |
+| :--- | :--- | :--- | :--- |
+| Absolute Black | `#000000` | Neutral Grey | `#858585` |
+| Obsidian | `#050505` | Silver | `#A3A3A3` |
+| Carbon | `#101010` | Aluminium | `#BDBDBD` |
+| Graphite | `#1A1A1A` | Platinum | `#D4D4D4` |
+| Charcoal | `#292929` | Mist | `#E8E8E8` |
+| Gunmetal | `#404040` | Off-White | `#F5F5F5` |
+| Slate | `#666666` | Pure White | `#FFFFFF` |
 
 ### Theme CSS Variables (`:root` & `html.light`)
 
 | Token | Dark Theme (`:root`, Default) | Light Theme (`html.light`) | Usage |
 | :--- | :--- | :--- | :--- |
 | `--bg` | `#050505` | `#FFFFFF` | Primary page canvas |
-| `--bg2` | `#101010` | `#F7F7F8` | Subtle secondary surface, tags, announcement strip |
-| `--card` | `#141414` | `#F2F3F5` | Card & modal surface |
-| `--card-hover` | `#1A1A1A` | `#E9EAEF` | Card / row hover surface |
-| `--elev` | `#242424` | `#E2E4E9` | Elevated badges, avatar placeholders |
-| `--text` | `#FFFFFF` | `#0A0A0A` | Primary headings, active states, focus ring |
+| `--bg2` | `#101010` | `#F5F5F5` | Subtle secondary surface, tags, announcement strip |
+| `--card` | `#1A1A1A` | `#F0F0F0` | Card & modal surface |
+| `--card-hover` | `#242424` | `#E8E8E8` | Card / row hover surface |
+| `--elev` | `#242424` | `#E8E8E8` | Elevated badges, avatar placeholders |
+| `--text` | `#FFFFFF` | `#050505` | Primary headings, active states, focus ring |
 | `--text2` | `#BDBDBD` | `#404040` | Body copy, descriptions |
-| `--text3` | `#888888` | `#666666` | Muted metadata, captions |
-| `--div` | `#222222` | `#E2E4E8` | Thin `1px` section dividers & row borders |
-| `--line` | `#333333` | `#D0D3D9` | Card & input borders |
-| `--accent` | `#FFFFFF` | `#0A0A0A` | High-contrast monochrome emphasis |
+| `--text3` | `#A3A3A3` | `#666666` | Muted metadata, captions |
+| `--div` | `#292929` | `#D4D4D4` | Thin `1px` section dividers & row borders |
+| `--line` | `#404040` | `#BDBDBD` | Card & input borders |
+| `--accent` | `#FFFFFF` | `#050505` | High-contrast monochrome emphasis |
 | `--accent-contrast` | `#050505` | `#FFFFFF` | Text on monochrome accent surface |
-| `--btn-primary-bg` | `#FFFFFF` | `#0A0A0A` | Solid primary CTA background |
+| `--btn-primary-bg` | `#FFFFFF` | `#050505` | Solid primary CTA background |
 | `--btn-primary-text` | `#050505` | `#FFFFFF` | Solid primary CTA text |
 | `--nav-bg` | `rgba(5, 5, 5, 0.94)` | `rgba(255, 255, 255, 0.96)` | Sticky frosted navbar (`backdrop-filter: blur(12px)`) |
+
+Use the theme roles consistently across the site. Keep surfaces flat; use a subtle border or divider to establish hierarchy rather than a shadow. The light theme's card and elevated surface values are `#F0F0F0` and `#E8E8E8` respectively.
 
 ### Expressing Status Without Color
 Status, urgency, and selection states are communicated strictly through **font weight**, **filled vs. outlined monochrome pills**, **borders**, **opacity**, and **icons**:
