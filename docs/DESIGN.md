@@ -45,6 +45,10 @@ CoRE uses the **neutral monochrome palette below** across both Dark (default) an
 
 Use the theme roles consistently across the site. Keep surfaces flat; use a subtle border or divider to establish hierarchy rather than a shadow. The light theme's card and elevated surface values are `#F0F0F0` and `#E8E8E8` respectively.
 
+### Token Reconciliation Notes
+- **Prototype vs. Canonical Neutral Palette (`752f970`):** `docs/DESIGN.md` uses Abhinav's neutral palette (`--card: #1A1A1A` / `#F0F0F0`, `--div: #292929` / `#D4D4D4`, `--line: #404040` / `#BDBDBD`, `--text3: #A3A3A3` / `#666666`). `reference/core_vcet_platform_prototype.html` uses slightly darker/cooler neutral steps (`--card: #141414` / `#F2F3F5`, `--card-hover: #1A1A1A` / `#E9EAEF`, `--div: #222222` / `#E2E4E8`, `--line: #333333` / `#D0D3D9`, `--text: #FFFFFF` / `#0A0A0A`, `--text3: #888888`). Both pass WCAG AA (`>= 4.5:1`); prefer the canonical tokens in the table above when implementing Next.js components.
+- **Pending App Migration:** `src/app/globals.css` and `tailwind.config.ts` still contain legacy `#0B0F17` / `#06B6D4` tokens from before the monochrome redesign and should be migrated to the CSS variables above.
+
 ### Expressing Status Without Color
 Status, urgency, and selection states are communicated strictly through **font weight**, **filled vs. outlined monochrome pills**, **borders**, **opacity**, and **icons**:
 - **Open / Active / Selected:** Filled high-contrast pill (`bg-[var(--text)] text-[var(--bg)] border-[var(--text)]`).
