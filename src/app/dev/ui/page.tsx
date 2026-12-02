@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { SocialLinks, type SocialLinkItem } from "@/components/ui/SocialLinks";
+import { TechChip } from "@/components/ui/TechChip";
 import { Badge } from "@/components/ui/badge";
 import { Input, Textarea, Select, FormField } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -297,7 +299,24 @@ const singleDemoAnnouncement: Announcement[] = [
 
 
 
-  return (
+ const allSevenSocialLinks: SocialLinkItem[] = [
+    { type: "github", url: "https://github.com/core-vcet" },
+    { type: "linkedin", url: "https://linkedin.com/company/core-vcet" },
+    { type: "instagram", url: "https://instagram.com/core.vcet" },
+    { type: "twitter", url: "https://x.com/core_vcet" },
+    { type: "youtube", url: "https://youtube.com/@core-vcet" },
+    { type: "website", url: "https://corevcet.wixsite.com/core" },
+    { type: "email", url: "core.vcet+vcet+queriesfromweb@gmail.com" },
+  ];
+
+  const socialLinksWithInvalid: SocialLinkItem[] = [
+    { type: "github", url: "https://github.com/core-vcet", label: "CoRE GitHub" },
+    { type: "website", url: "" },
+    { type: "twitter", url: "not-a-valid-url" },
+    { type: "website", url: "javascript:alert(1)" },
+    { type: "email", url: "core@vcetputtur.ac.in" },
+  ];
+   return (
     <main className="min-h-screen space-y-12 bg-canvas p-8 text-text-high">
       <header>
         <h1 className="text-3xl font-bold">CoRE UI Components</h1>
@@ -710,7 +729,47 @@ const singleDemoAnnouncement: Announcement[] = [
   </p>
 </section>
 
+{/* SocialLinks */}
+      <section className="space-y-6">
+        <h2 className="text-xl font-semibold">SocialLinks</h2>
 
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">All 7 Links (360px Wrap Check)</h3>
+          <div className="w-[360px] max-w-full rounded-xl border border-dashed border-border-strong bg-surface p-3">
+            <SocialLinks links={allSevenSocialLinks} />
+          </div>
+          <p className="text-sm text-text-muted">
+            Verify all 7 icons wrap onto a second row within 360px without horizontal overflow, and each has an accessible label.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">Invalid / Empty URLs Ignored</h3>
+          <div className="rounded-xl border border-border-strong bg-surface p-5">
+            <SocialLinks links={socialLinksWithInvalid} />
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">Empty List (Renders Nothing)</h3>
+          <div className="min-h-8 rounded-xl border border-dashed border-border-strong bg-surface p-3">
+            <SocialLinks links={[]} />
+          </div>
+        </div>
+      </section>
+
+      {/* TechChip */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">TechChip</h2>
+        <div className="rounded-xl border border-border-strong bg-surface p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <TechChip name="TypeScript" />
+            <TechChip name="React" slug="react" href="/projects?tech=react" />
+            <TechChip name="Next.js" href="/projects?tech=nextjs" size="sm" />
+            <TechChip name="PostgreSQL" size="sm" />
+          </div>
+        </div>
+      </section>
 
 
       <EventCardSection />
