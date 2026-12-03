@@ -29,12 +29,12 @@ export function FormField({
     <div className="w-full space-y-2">
       <label
         htmlFor={htmlFor}
-        className="block text-sm font-medium text-text-high"
+        className="block text-sm font-medium text-fg"
       >
         {label}
 
         {required && (
-          <span className="ml-1 text-danger" aria-hidden="true">
+          <span className="ml-1 text-fg" aria-hidden="true">
             *
           </span>
         )}
@@ -43,7 +43,7 @@ export function FormField({
       {children}
 
       {hint && !error && (
-        <p id={hintId} className="text-sm text-text-muted">
+        <p id={hintId} className="text-sm text-fg3">
           {hint}
         </p>
       )}
@@ -51,7 +51,7 @@ export function FormField({
       {error && (
         <p
           id={errorId}
-          className="flex items-center gap-1.5 text-sm text-danger"
+          className="flex items-center gap-1.5 text-sm font-semibold text-fg"
         >
           <AlertCircle size={15} aria-hidden="true" className="shrink-0" />
           {error}
@@ -94,7 +94,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div className="relative w-full">
         {leftIcon && (
           <span
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-fg3"
             aria-hidden="true"
           >
             {leftIcon}
@@ -107,13 +107,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           className={[
-            "w-full min-h-[44px] rounded-lg border bg-surface px-3 py-2",
-            "text-sm text-text-high placeholder:text-text-muted",
+            "w-full min-h-[44px] rounded-lg border bg-bg px-3 py-2 text-base text-fg placeholder:text-fg3",
             "transition-colors duration-200",
-            "focus-visible:outline-none focus-visible:border-brand-blue",
-            "focus-visible:ring-[3px] focus-visible:ring-blue-500/20",
+            "focus-visible:border-fg",
             "disabled:cursor-not-allowed disabled:opacity-50",
-            invalid ? "border-danger" : "border-border-strong",
+            invalid ? "border-2 border-fg" : "border-line-strong",
             leftIcon ? "pl-10" : "",
             className,
           ]
@@ -161,14 +159,12 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         className={[
-          "w-full min-h-[100px] rounded-lg border bg-surface px-3 py-2",
-          "text-sm text-text-high placeholder:text-text-muted",
+          "w-full min-h-[100px] rounded-lg border bg-bg px-3 py-2 text-base text-fg placeholder:text-fg3",
           "transition-colors duration-200",
-          "focus-visible:outline-none focus-visible:border-brand-blue",
-          "focus-visible:ring-[3px] focus-visible:ring-blue-500/20",
+          "focus-visible:border-fg",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "resize-y",
-          invalid ? "border-danger" : "border-border-strong",
+          invalid ? "border-2 border-fg" : "border-line-strong",
           className,
         ]
           .filter(Boolean)
@@ -215,13 +211,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         className={[
-          "w-full min-h-[44px] rounded-lg border bg-surface px-3 py-2",
-          "text-sm text-text-high",
+          "w-full min-h-[44px] rounded-lg border bg-bg px-3 py-2 text-base text-fg",
           "transition-colors duration-200",
-          "focus-visible:outline-none focus-visible:border-brand-blue",
-          "focus-visible:ring-[3px] focus-visible:ring-blue-500/20",
+          "focus-visible:border-fg",
           "disabled:cursor-not-allowed disabled:opacity-50",
-          invalid ? "border-danger" : "border-border-strong",
+          invalid ? "border-2 border-fg" : "border-line-strong",
           className,
         ]
           .filter(Boolean)

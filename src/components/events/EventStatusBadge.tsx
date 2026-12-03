@@ -13,14 +13,14 @@ const statusConfig: Record<
   EventStatus,
   { label: string; variant: BadgeVariant }
 > = {
-  upcoming: { label: "Upcoming", variant: "info" },
-  registration_open: { label: "Registration Open", variant: "success" },
+  upcoming: { label: "Upcoming", variant: "outline" },
+  registration_open: { label: "Registration Open", variant: "filled" },
   registration_closed: {
     label: "Registration Closed",
-    variant: "danger",
+    variant: "outline",
   },
-  ongoing: { label: "Ongoing", variant: "warning" },
-  completed: { label: "Completed", variant: "neutral" },
+  ongoing: { label: "Ongoing", variant: "filled" },
+  completed: { label: "Completed", variant: "outline" },
 };
 
 interface EventStatusBadgeProps {

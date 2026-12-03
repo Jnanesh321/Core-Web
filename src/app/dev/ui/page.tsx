@@ -52,6 +52,13 @@ import {
 } from "@/components/ui/EmptyStates";
 
 import { ErrorState } from "@/components/ui/ErrorState";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Modal } from "@/components/ui/Modal";
+import { Wordmark } from "@/components/brand/Wordmark";
+import { EventRow } from "@/components/events/EventRow";
+import { EventPosterCard } from "@/components/events/EventPosterCard";
+import { EventRowSkeleton } from "@/components/events/EventRowSkeleton";
+import { EventPosterCardSkeleton } from "@/components/events/EventPosterCardSkeleton";
 
 
 function ToastSection() {
@@ -61,7 +68,7 @@ function ToastSection() {
     <section className="space-y-4">
       <h2 className="text-xl font-semibold">Toast Notifications</h2>
 
-      <p className="text-sm text-text-muted">
+      <p className="text-sm text-fg3">
         Preview success, error, and informational notifications.
       </p>
 
@@ -79,7 +86,7 @@ function ToastSection() {
         </Button>
 
         <Button
-          variant="danger"
+          variant="secondary"
           onClick={() =>
             toast({
               type: "error",
@@ -144,7 +151,7 @@ function FormFieldSection() {
     <section className="max-w-xl space-y-5">
       <div>
         <h2 className="text-xl font-semibold">Form Validation Demo</h2>
-        <p className="mt-1 text-sm text-text-muted">
+        <p className="mt-1 text-sm text-fg3">
           Uses the shared contact Zod schema and useZodForm hook.
         </p>
       </div>
@@ -152,7 +159,7 @@ function FormFieldSection() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-4 rounded-xl border border-border-strong bg-surface p-5"
+        className="space-y-4 rounded-xl border border-line-strong bg-card p-5"
       >
         <FormField
           label="Full Name"
@@ -245,7 +252,7 @@ function FormFieldSection() {
         </div>
 
         {submitted && (
-          <p className="text-sm text-success" role="status">
+          <p className="text-sm text-fg" role="status">
             Form validated successfully. Check the browser console for the
             submitted values.
           </p>
@@ -259,26 +266,21 @@ import { EventCardSection } from "@/components/events/EventCardSection";
 export default function UIShowcasePage() {
   const [demoMessage, setDemoMessage] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const demoAnnouncements: Announcement[] = [
   {
     id: "demo-info",
     message: "Registration is now open for the upcoming CoRE event!",
     href: "/events",
-    type: "info",
-    publishedAt: new Date().toISOString(),
   },
   {
     id: "demo-deadline",
     message: "Project submission deadline is approaching. Submit your project soon!",
     href: "/projects",
-    type: "deadline",
-    publishedAt: new Date().toISOString(),
   },
   {
     id: "demo-success",
     message: "Congratulations! The event registration has been completed successfully.",
-    type: "success",
-    publishedAt: new Date().toISOString(),
   },
 ];
 
@@ -288,8 +290,6 @@ const longDemoAnnouncement: Announcement[] = [
     message:
       "Important announcement: Registration for the upcoming technical event is open now. Please read all the event guidelines carefully, complete your registration before the deadline, and contact the organizing team if you have any questions.",
     href: "/events",
-    type: "deadline",
-    publishedAt: new Date().toISOString(),
   },
 ];
 
@@ -317,12 +317,21 @@ const singleDemoAnnouncement: Announcement[] = [
     { type: "email", url: "core@vcetputtur.ac.in" },
   ];
    return (
-    <main className="min-h-screen space-y-12 bg-canvas p-8 text-text-high">
+    <main className="min-h-screen space-y-12 bg-bg p-8 text-fg">
       <header>
         <h1 className="text-3xl font-bold">CoRE UI Components</h1>
-        <p className="mt-2 text-text-muted">
+        <p className="mt-2 text-fg3">
           Preview of reusable UI primitives.
         </p>
+        <button
+          type="button"
+          onClick={() => {
+            document.documentElement.classList.toggle("light");
+          }}
+          className="mt-4 inline-flex min-h-[44px] items-center rounded-lg border border-line px-4 text-fg hover:bg-card-hover"
+        >
+          Toggle dark / light
+        </button>
       </header>
 
       {/* StatCard */}
@@ -347,7 +356,7 @@ const singleDemoAnnouncement: Announcement[] = [
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="ghost">Ghost</Button>
-          <Button variant="danger">Danger</Button>
+          <Button variant="secondary">Secondary state</Button>
         </div>
       </section>
 
@@ -386,16 +395,16 @@ const singleDemoAnnouncement: Announcement[] = [
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Badge Variants</h2>
         <div className="flex flex-wrap items-center gap-3">
-          <Badge variant="neutral">Draft</Badge>
-          <Badge variant="info">New</Badge>
-          <Badge variant="violet">Featured</Badge>
-          <Badge variant="success" icon={<Check size={14} />}>
+          <Badge variant="outline">Draft</Badge>
+          <Badge variant="filled">New</Badge>
+          <Badge variant="filled">Featured</Badge>
+          <Badge variant="filled" icon={<Check size={14} />}>
             Approved
           </Badge>
-          <Badge variant="warning" icon={<Clock size={14} />}>
+          <Badge variant="outline" icon={<Clock size={14} />}>
             Pending
           </Badge>
-          <Badge variant="danger" icon={<X size={14} />}>
+          <Badge variant="outline" icon={<X size={14} />}>
             Rejected
           </Badge>
         </div>
@@ -465,7 +474,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* Existing Skeleton */}
       <section className="max-w-xl space-y-4">
         <h2 className="text-xl font-semibold">Skeleton</h2>
-        <div className="space-y-3 rounded-xl border border-border-strong bg-surface p-5">
+        <div className="space-y-3 rounded-xl border border-line-strong bg-card p-5">
           <div className="flex items-center gap-3">
             <Skeleton className="h-12 w-12" rounded="full" />
             <div className="flex-1 space-y-2">
@@ -487,7 +496,7 @@ const singleDemoAnnouncement: Announcement[] = [
             <h3 className="text-lg font-medium capitalize">
               {variant} Cards
             </h3>
-            <div className="rounded-xl border border-border-strong bg-surface p-5">
+            <div className="rounded-xl border border-line-strong bg-card p-5">
               <CardGridSkeleton variant={variant} count={3} columns={3} />
             </div>
           </div>
@@ -497,7 +506,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* Page Header Skeleton */}
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Page Header Skeleton</h2>
-        <div className="rounded-xl border border-border-strong bg-surface p-5">
+        <div className="rounded-xl border border-line-strong bg-card p-5">
           <PageHeaderSkeleton />
         </div>
       </section>
@@ -505,7 +514,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* Detail Page Skeleton */}
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Detail Page Skeleton</h2>
-        <div className="rounded-xl border border-border-strong bg-surface p-5">
+        <div className="rounded-xl border border-line-strong bg-card p-5">
           <DetailPageSkeleton />
         </div>
       </section>
@@ -513,7 +522,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* List Skeleton */}
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">List Skeleton</h2>
-        <div className="rounded-xl border border-border-strong bg-surface p-5">
+        <div className="rounded-xl border border-line-strong bg-card p-5">
           <ListSkeleton rows={4} />
         </div>
       </section>
@@ -521,7 +530,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* Existing EmptyState */}
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">EmptyState</h2>
-        <div className="rounded-xl border border-border-strong bg-surface">
+        <div className="rounded-xl border border-line-strong bg-card">
           <EmptyState
             icon={FolderOpen}
             title="No projects yet"
@@ -536,7 +545,7 @@ const singleDemoAnnouncement: Announcement[] = [
 
       {/* SectionHeading */}
       <section className="space-y-8">
-        <h2 className="text-xl font-semibold text-high">SectionHeading</h2>
+        <h2 className="text-xl font-semibold text-fg">SectionHeading</h2>
         <SectionHeading title="Title Only" />
         <SectionHeading
           eyebrow="Featured"
@@ -562,42 +571,42 @@ const singleDemoAnnouncement: Announcement[] = [
       <section className="space-y-6">
         <h2 className="text-xl font-semibold">Empty State Presets</h2>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-xl border border-border-strong bg-surface">
+          <div className="rounded-xl border border-line-strong bg-card">
             <NoUpcomingEvents
               onBrowsePastEvents={() =>
                 setDemoMessage("Browse past events action clicked.")
               }
             />
           </div>
-          <div className="rounded-xl border border-border-strong bg-surface">
+          <div className="rounded-xl border border-line-strong bg-card">
             <NoProjects
               onExploreProjects={() =>
                 setDemoMessage("Explore projects action clicked.")
               }
             />
           </div>
-          <div className="rounded-xl border border-border-strong bg-surface">
+          <div className="rounded-xl border border-line-strong bg-card">
             <NoPeople
               onBrowseMembers={() =>
                 setDemoMessage("Browse members action clicked.")
               }
             />
           </div>
-          <div className="rounded-xl border border-border-strong bg-surface">
+          <div className="rounded-xl border border-line-strong bg-card">
             <NoAchievements
               onViewAchievements={() =>
                 setDemoMessage("View achievements action clicked.")
               }
             />
           </div>
-          <div className="rounded-xl border border-border-strong bg-surface">
+          <div className="rounded-xl border border-line-strong bg-card">
             <NoPhotos
               onViewGallery={() =>
                 setDemoMessage("View gallery action clicked.")
               }
             />
           </div>
-          <div className="rounded-xl border border-border-strong bg-surface">
+          <div className="rounded-xl border border-line-strong bg-card">
             <NoResults
               onClear={() => {
                 setShowSearchResults(false);
@@ -611,7 +620,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* Error State */}
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Error State</h2>
-        <div className="rounded-xl border border-border-strong bg-surface">
+        <div className="rounded-xl border border-line-strong bg-card">
           <ErrorState
             title="Unable to load projects"
             description="Something went wrong while loading projects. Please try again."
@@ -623,7 +632,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* Action Demo */}
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Preset Action Demo</h2>
-        <div className="rounded-xl border border-border-strong bg-surface p-5">
+        <div className="rounded-xl border border-line-strong bg-card p-5">
           <Button
             variant="secondary"
             onClick={() => setShowSearchResults(true)}
@@ -632,14 +641,14 @@ const singleDemoAnnouncement: Announcement[] = [
           </Button>
 
           {showSearchResults && (
-            <p className="mt-3 text-sm text-text-muted">
+            <p className="mt-3 text-sm text-fg3">
               Search results state is active. Use the NoResults Clear button
               above to reset it.
             </p>
           )}
 
           {demoMessage && (
-            <p className="mt-3 text-sm text-text-muted" role="status">
+            <p className="mt-3 text-sm text-fg3" role="status">
               {demoMessage}
             </p>
           )}
@@ -654,10 +663,10 @@ const singleDemoAnnouncement: Announcement[] = [
   <div className="space-y-3">
     <h3 className="text-lg font-medium">Empty State</h3>
 
-    <div className="rounded-xl border border-border-strong bg-surface p-5">
+    <div className="rounded-xl border border-line-strong bg-card p-5">
       <AnnouncementBanner announcements={[]} />
 
-      <p className="text-sm text-text-muted">
+      <p className="text-sm text-fg3">
         No announcements are displayed when the list is empty.
       </p>
     </div>
@@ -667,7 +676,7 @@ const singleDemoAnnouncement: Announcement[] = [
   <div className="space-y-3">
     <h3 className="text-lg font-medium">Single Announcement</h3>
 
-    <div className="overflow-hidden rounded-xl border border-border-strong">
+    <div className="overflow-hidden rounded-xl border border-line-strong">
       <AnnouncementBanner
         announcements={singleDemoAnnouncement}
       />
@@ -680,14 +689,14 @@ const singleDemoAnnouncement: Announcement[] = [
       Multiple Announcements
     </h3>
 
-    <div className="overflow-hidden rounded-xl border border-border-strong">
+    <div className="overflow-hidden rounded-xl border border-line-strong">
       <AnnouncementBanner
         announcements={demoAnnouncements}
         autoRotateMs={6000}
       />
     </div>
 
-    <p className="text-sm text-text-muted">
+    <p className="text-sm text-fg3">
       Includes info, deadline, and success announcements.
       Use the arrows to navigate and the pause button to stop rotation.
     </p>
@@ -699,13 +708,13 @@ const singleDemoAnnouncement: Announcement[] = [
       Long Announcement
     </h3>
 
-    <div className="overflow-hidden rounded-xl border border-border-strong">
+    <div className="overflow-hidden rounded-xl border border-line-strong">
       <AnnouncementBanner
         announcements={longDemoAnnouncement}
       />
     </div>
 
-    <p className="text-sm text-text-muted">
+    <p className="text-sm text-fg3">
       Check that long messages wrap properly on smaller screens,
       including at 360px width.
     </p>
@@ -717,13 +726,13 @@ const singleDemoAnnouncement: Announcement[] = [
       Announcement Banner Skeleton
     </h3>
 
-    <div className="overflow-hidden rounded-xl border border-border-strong">
+    <div className="overflow-hidden rounded-xl border border-line-strong">
       <AnnouncementBannerSkeleton />
     </div>
   </div>
 
   {/* Accessibility note */}
-  <p className="text-sm text-text-muted">
+  <p className="text-sm text-fg3">
     Auto-rotation pauses on hover and keyboard focus.
     It is disabled when reduced motion is enabled.
   </p>
@@ -735,24 +744,24 @@ const singleDemoAnnouncement: Announcement[] = [
 
         <div className="space-y-3">
           <h3 className="text-lg font-medium">All 7 Links (360px Wrap Check)</h3>
-          <div className="w-[360px] max-w-full rounded-xl border border-dashed border-border-strong bg-surface p-3">
+          <div className="w-[360px] max-w-full rounded-xl border border-dashed border-line-strong bg-card p-3">
             <SocialLinks links={allSevenSocialLinks} />
           </div>
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-fg3">
             Verify all 7 icons wrap onto a second row within 360px without horizontal overflow, and each has an accessible label.
           </p>
         </div>
 
         <div className="space-y-3">
           <h3 className="text-lg font-medium">Invalid / Empty URLs Ignored</h3>
-          <div className="rounded-xl border border-border-strong bg-surface p-5">
+          <div className="rounded-xl border border-line-strong bg-card p-5">
             <SocialLinks links={socialLinksWithInvalid} />
           </div>
         </div>
 
         <div className="space-y-3">
           <h3 className="text-lg font-medium">Empty List (Renders Nothing)</h3>
-          <div className="min-h-8 rounded-xl border border-dashed border-border-strong bg-surface p-3">
+          <div className="min-h-8 rounded-xl border border-dashed border-line-strong bg-card p-3">
             <SocialLinks links={[]} />
           </div>
         </div>
@@ -761,7 +770,7 @@ const singleDemoAnnouncement: Announcement[] = [
       {/* TechChip */}
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">TechChip</h2>
-        <div className="rounded-xl border border-border-strong bg-surface p-5">
+        <div className="rounded-xl border border-line-strong bg-card p-5">
           <div className="flex flex-wrap items-center gap-2">
             <TechChip name="TypeScript" />
             <TechChip name="React" slug="react" href="/projects?tech=react" />
@@ -771,6 +780,77 @@ const singleDemoAnnouncement: Announcement[] = [
         </div>
       </section>
 
+
+      <section className="space-y-6" id="wordmark">
+        <h2 className="text-xl font-semibold">Wordmark</h2>
+        <div className="flex flex-wrap items-center gap-8 rounded-xl border border-line-strong bg-card p-5">
+          <Wordmark />
+          <Wordmark size="hero" />
+        </div>
+      </section>
+
+      <section className="space-y-6" id="section-header">
+        <h2 className="text-xl font-semibold">SectionHeader</h2>
+        <SectionHeader
+          keyword="PROJECTS"
+          descriptor="what we're building"
+          description="A selection of community work."
+          action={{ label: "All projects →", href: "/projects" }}
+        />
+      </section>
+
+      <section className="space-y-6" id="modal">
+        <h2 className="text-xl font-semibold">Modal</h2>
+        <div className="rounded-xl border border-line-strong bg-card p-5">
+          <Button onClick={() => setModalOpen(true)}>Open modal</Button>
+        </div>
+        <Modal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          title="Example modal"
+          description="Accessible center modal demonstration"
+          footer={<Button onClick={() => setModalOpen(false)}>Close</Button>}
+        >
+          <p className="text-fg2">Modal content remains monochrome and keyboard accessible.</p>
+        </Modal>
+      </section>
+
+      <section className="space-y-6" id="event-layouts">
+        <h2 className="text-xl font-semibold">EventRow and EventPosterCard</h2>
+        <EventRow
+          event={{
+            slug: "open-demo",
+            title: "Open engineering workshop",
+            series: "Workshop",
+            audience: "open_to_all",
+            startsAt: "2026-12-15T10:30:00+05:30",
+            venue: "Main Seminar Hall",
+            team: "CoRE Systems",
+            capacity: 80,
+            registeredCount: 24,
+            status: "open",
+          }}
+          onOpen={() => setDemoMessage("Event opened")}
+        />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <EventPosterCard
+            event={{
+              slug: "closed-demo",
+              title: "Completed community project showcase",
+              series: "Showcase",
+              audience: "vcet_only",
+              startsAt: "2026-11-10T09:00:00+05:30",
+              venue: "Innovation Lab",
+              capacity: 60,
+              registeredCount: 60,
+              status: "completed",
+            }}
+            onOpen={() => setDemoMessage("Event opened")}
+          />
+          <EventPosterCardSkeleton />
+        </div>
+        <EventRowSkeleton />
+      </section>
 
       <EventCardSection />
     </main>

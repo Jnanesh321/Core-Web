@@ -99,7 +99,8 @@ export function Modal({
   return createPortal(
     <div
       className={[
-        "modal-backdrop fixed inset-0 z-50 flex justify-center overflow-hidden bg-black/60",
+        "modal-backdrop fixed inset-0 z-50 flex justify-center overflow-hidden",
+        "bg-[color-mix(in_srgb,var(--bg)_80%,transparent)] backdrop-blur-sm",
         variant === "sheet"
           ? "items-end p-0 md:items-center md:p-4"
           : "items-center p-4",
@@ -117,7 +118,7 @@ export function Modal({
         tabIndex={-1}
         className={[
           "modal-panel relative flex max-h-[90vh] w-full flex-col overflow-y-auto",
-          "rounded-xl border border-line bg-surface-1 shadow-2xl",
+          "rounded-xl border border-line bg-card",
           variant === "sheet" ? sheetSizeClasses[size] : sizeClasses[size],
           variant === "sheet"
             ? "modal-sheet-panel rounded-t-2xl md:rounded-xl"
@@ -128,13 +129,13 @@ export function Modal({
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-semibold text-text-high">
+            <h2 id={titleId} className="text-lg font-semibold text-fg">
               {title}
             </h2>
             {description && (
               <p
                 id={descriptionId}
-                className="mt-1 text-sm text-text-muted"
+                className="mt-1 text-sm text-fg2"
               >
                 {description}
               </p>
@@ -145,7 +146,7 @@ export function Modal({
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-white/10 hover:text-text-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line-strong text-fg transition-colors hover:bg-card-hover"
             >
               <X size={20} aria-hidden="true" />
             </button>

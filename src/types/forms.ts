@@ -28,3 +28,11 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+export const registrationSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(80),
+  email: z.string().trim().email("Enter a valid email address"),
+  teamName: z.string().trim().max(80).optional(),
+  notes: z.string().trim().max(500).optional(),
+});
+export type RegistrationInput = z.infer<typeof registrationSchema>;

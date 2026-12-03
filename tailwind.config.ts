@@ -7,49 +7,33 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      bg: "var(--bg)",
+      bg2: "var(--bg2)",
+      card: "var(--card)",
+      "card-hover": "var(--card-hover)",
+      elev: "var(--elev)",
+      fg: "var(--text)",
+      fg2: "var(--text2)",
+      fg3: "var(--text3)",
+      div: "var(--div)",
+      line: "var(--line)",
+      "line-strong": "var(--line-strong)",
+      accent: "var(--accent)",
+      "accent-contrast": "var(--accent-contrast)",
+      btn: "var(--btn-primary-bg)",
+      "btn-text": "var(--btn-primary-text)",
+    },
     extend: {
-      colors: {
-        canvas: "#0B0F17",
-        surface: "#111827",
-        "surface-1": "#111827",
-        elevated: "#1E293B",
-        border: "#1F2937",
-        "border-strong": "#374151",
-        line: "#1F2937",
-
-        brand: {
-          cyan: "#06B6D4",
-          blue: "#3B82F6",
-          violet: "#8B5CF6",
-        },
-
-        success: "#10B981",
-        warning: "#F59E0B",
-        danger: "#EF4444",
-
-        text: {
-          high: "#F9FAFB",
-          body: "#D1D5DB",
-          muted: "#9CA3AF",
-          disabled: "#4B5563",
-        },
+      fontFamily: {
+        sans: ["var(--font-sans)", "Inter", "Arial", "sans-serif"],
+        mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
+        display: ["var(--font-display)", "Pixelify Sans", "sans-serif"],
       },
-
       transitionTimingFunction: {
         standard: "cubic-bezier(0.4, 0, 0.2, 1)",
-      },
-      fontFamily: {
-        sans: ["var(--font-inter)", "Arial", "sans-serif"],
-      },
-      animation: {
-        shimmer: "shimmer 1.8s infinite",
-      },
-      keyframes: {
-        shimmer: {
-          "100%": {
-            transform: "translateX(100%)",
-          },
-        },
       },
     },
   },

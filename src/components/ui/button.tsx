@@ -4,12 +4,13 @@ import * as React from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { Loader2 } from "lucide-react";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  isLoading?: boolean;
   loading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
@@ -17,19 +18,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors min-h-[44px] min-w-[44px] disabled:pointer-events-none disabled:opacity-40 disabled:cursor-not-allowed";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-brand-cyan to-brand-blue text-white shadow-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-blue/20",
+    "border border-btn bg-btn text-btn-text",
 
   secondary:
-    "border border-border-strong bg-transparent text-text-high hover:bg-white/5",
+    "border border-line-strong bg-transparent text-fg hover:bg-card-hover",
 
   ghost:
-    "border border-border-strong bg-transparent text-text-body hover:bg-white/5 hover:text-text-high",
-
-  danger: "border border-danger/30 bg-danger/10 text-danger hover:bg-danger/20",
+    "border border-transparent bg-transparent text-fg hover:bg-card-hover",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -43,7 +42,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     {
       variant = "primary",
       size = "md",
-      loading = false,
+      isLoading,
+      loading,
       leftIcon,
       rightIcon,
       asChild = false,
@@ -55,13 +55,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const isDisabled = disabled || loading;
+    const isLoadingState = Boolean(isLoading ?? loading);
+    const isDisabled = disabled || isLoadingState;
 
     const combinedClassName = [
       baseStyles,
       variants[variant],
       sizes[size],
-      isDisabled ? "pointer-events-none opacity-50" : "",
+      isDisabled ? "pointer-events-none opacity-40 cursor-not-allowed" : "",
       className,
     ]
       .filter(Boolean)
@@ -69,7 +70,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const content = (
       <>
-        {loading ? (
+        {isLoadingState ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         ) : (
           leftIcon

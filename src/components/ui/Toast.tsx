@@ -28,18 +28,18 @@ const toastStyles: Record<ToastType, {
 }> = {
   success: {
     icon: CheckCircle2,
-    color: "text-success",
-    border: "border-l-success",
+    color: "text-fg",
+    border: "border-l-fg",
   },
   error: {
     icon: AlertCircle,
-    color: "text-danger",
-    border: "border-l-danger",
+    color: "text-fg",
+    border: "border-l-fg",
   },
   info: {
     icon: Info,
-    color: "text-brand-cyan",
-    border: "border-l-brand-cyan",
+    color: "text-fg",
+    border: "border-l-fg",
   },
 };
 
@@ -53,10 +53,9 @@ export function Toast({ toast, onDismiss }: ToastProps) {
       aria-live={toast.type === "error" ? "assertive" : "polite"}
       className={[
         "flex w-full items-start gap-3 rounded-xl",
-        "border border-border-strong border-l-4",
+        "border border-line border-l-4",
         style.border,
-        "bg-surface-2 p-4 shadow-xl",
-        "animate-in fade-in slide-in-from-bottom-2",
+        "bg-card p-4",
       ].join(" ")}
     >
       <Icon
@@ -66,12 +65,15 @@ export function Toast({ toast, onDismiss }: ToastProps) {
       />
 
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-text-high">
+        <p className="text-xs font-semibold uppercase text-fg">
+          {toast.type === "success" ? "Success" : toast.type === "error" ? "Error" : "Info"}
+        </p>
+        <p className="text-sm font-semibold text-fg">
           {toast.title}
         </p>
 
         {toast.description && (
-          <p className="mt-1 text-sm text-text-muted">
+          <p className="mt-1 text-sm text-fg2">
             {toast.description}
           </p>
         )}
@@ -81,7 +83,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
         type="button"
         onClick={() => onDismiss(toast.id)}
         aria-label="Dismiss notification"
-        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface hover:text-text-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-transparent text-fg2 transition-colors hover:border-line hover:bg-card-hover hover:text-fg"
       >
         <X size={18} aria-hidden="true" />
       </button>

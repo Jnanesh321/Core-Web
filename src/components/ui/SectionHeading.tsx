@@ -34,19 +34,19 @@ export function SectionHeading({
     >
       <div className={`flex flex-col gap-2 ${isCenter ? "items-center" : ""}`}>
         {eyebrow && (
-          <p className="text-[13px] sm:text-[14px] font-medium uppercase tracking-wider text-brand-cyan">
+          <p className="text-[13px] sm:text-[14px] font-medium uppercase tracking-wider text-fg">
             {eyebrow}
           </p>
         )}
 
         <HeadingTag
-          className={`${headingSizeClasses} font-semibold text-high break-words`}
+          className={`${headingSizeClasses} font-semibold text-fg break-words`}
         >
           {title}
         </HeadingTag>
 
         {description && (
-          <p className="text-base font-normal text-body max-w-prose">
+          <p className="text-base font-normal text-fg2 max-w-prose">
             {description}
           </p>
         )}
@@ -55,7 +55,7 @@ export function SectionHeading({
       {action && (
         <Link
           href={action.href}
-          className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-0 shrink-0 text-brand-cyan font-medium hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-0 shrink-0 text-fg font-medium hover:underline rounded"
         >
           <span>{action.label}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

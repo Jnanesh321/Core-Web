@@ -22,7 +22,7 @@ function CardSkeleton({
 }) {
   if (variant === "member") {
     return (
-      <div className="rounded-xl border border-border p-5">
+      <div className="rounded-xl border border-line p-5">
         <div className="flex items-center gap-4">
           <Skeleton className="h-14 w-14 shrink-0" rounded="full" />
           <div className="flex-1 space-y-2">
@@ -40,7 +40,7 @@ function CardSkeleton({
 
   if (variant === "event") {
     return (
-      <div className="overflow-hidden rounded-xl border border-border">
+      <div className="overflow-hidden rounded-xl border border-line">
         <div className="flex items-center justify-between p-4">
           <Skeleton className="h-8 w-20 rounded-full" />
           <Skeleton className="h-6 w-24 rounded-full" />
@@ -56,7 +56,7 @@ function CardSkeleton({
 
   if (variant === "album") {
     return (
-      <div className="overflow-hidden rounded-xl border border-border">
+      <div className="overflow-hidden rounded-xl border border-line">
         <Skeleton className="aspect-video w-full" rounded="sm" />
         <div className="space-y-3 p-4">
           <Skeleton className="h-4 w-2/3" />
@@ -68,7 +68,7 @@ function CardSkeleton({
 
   // Project card: DESIGN.md specifies a 16:9 media preview.
   return (
-    <div className="overflow-hidden rounded-xl border border-border">
+    <div className="overflow-hidden rounded-xl border border-line">
       <Skeleton className="aspect-video w-full" rounded="sm" />
       <div className="space-y-3 p-4">
         <Skeleton className="h-5 w-3/4" />
@@ -119,7 +119,16 @@ export function DetailPageSkeleton() {
   );
 }
 
-export function ListSkeleton({ rows = 5 }: { rows?: number }) {
+export interface ListSkeletonProps {
+  variant?: "project-featured" | "project-row" | "event-row" | "event-poster" | "member-row" | "member-portrait" | "photo";
+  count?: number;
+  rows?: number;
+}
+
+export function ListSkeleton({ variant, count, rows = 5 }: ListSkeletonProps) {
+  if (variant) {
+    return <ListSkeletonPreset variant={variant} count={count ?? rows} />;
+  }
   return (
     <div className="space-y-4" aria-hidden="true">
       {Array.from({ length: rows }, (_, index) => (
@@ -131,6 +140,61 @@ export function ListSkeleton({ rows = 5 }: { rows?: number }) {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+export interface PresetListSkeletonProps {
+  variant:
+    | "project-featured"
+    | "project-row"
+    | "event-row"
+    | "event-poster"
+    | "member-row"
+    | "member-portrait"
+    | "photo";
+  count?: number;
+}
+
+export function ListSkeletonPreset({
+  variant,
+  count = 3,
+}: PresetListSkeletonProps) {
+  const heightByVariant: Record<PresetListSkeletonProps["variant"], string> = {
+    "project-featured": "aspect-video",
+    "project-row": "h-24",
+    "event-row": "h-28",
+    "event-poster": "aspect-video",
+    "member-row": "h-20",
+    "member-portrait": "aspect-[4/5]",
+    photo: "aspect-video",
+  };
+
+  return (
+    <div
+      className={variant === "member-portrait" || variant === "event-poster" || variant === "project-featured" || variant === "photo"
+        ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        : "space-y-3"}
+      aria-hidden="true"
+    >
+      {Array.from({ length: count }, (_, index) => (
+        <Skeleton
+          key={index}
+          className={`w-full ${heightByVariant[variant]}`}
+          rounded="lg"
+        />
+      ))}
+    </div>
+  );
+}
+
+export function ModalSkeleton() {
+  return (
+    <div className="space-y-4" aria-hidden="true">
+      <Skeleton className="aspect-video w-full" rounded="lg" />
+      <Skeleton className="h-8 w-2/3" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-5/6" />
     </div>
   );
 }

@@ -61,9 +61,9 @@ export function EventCard({
     <article
       className={[
         "group flex h-full flex-col overflow-hidden rounded-xl",
-        "border bg-surface-1 transition-all duration-200",
-        "hover:scale-[1.02] hover:bg-surface-2",
-        flagship ? "border-brand-violet" : "border-border",
+        "border border-line bg-card transition-colors duration-200",
+        "hover:bg-card-hover",
+        flagship ? "border-fg" : "border-line",
       ].join(" ")}
     >
       {bannerUrl && (
@@ -79,19 +79,19 @@ export function EventCard({
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex shrink-0 flex-col items-center justify-center rounded-lg bg-surface-2 px-3 py-2">
-            <span className="text-xs font-semibold tracking-wide text-text-muted">
+          <div           className="flex shrink-0 flex-col items-center justify-center rounded-lg border border-line bg-bg2 px-3 py-2">
+            <span className="text-xs font-semibold tracking-wide text-fg3">
               {date.month}
             </span>
 
-            <span className="text-2xl font-bold text-text-high">
+            <span className="text-2xl font-bold text-fg">
               {date.day}
             </span>
           </div>
 
           <div className="flex flex-wrap justify-end gap-2">
             {flagship && (
-              <Badge variant="violet">Flagship</Badge>
+              <Badge variant="filled">Flagship</Badge>
             )}
 
             <EventStatusBadge status={status} />
@@ -99,21 +99,21 @@ export function EventCard({
         </div>
 
         <div className="mt-4">
-          <h3 className="line-clamp-2 text-lg font-semibold text-text-high">
+          <h3 className="line-clamp-2 text-lg font-semibold text-fg">
             <Link
               href={eventUrl}
-              className="transition-colors hover:text-brand-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+              className="transition-colors hover:text-fg"
             >
               {title}
             </Link>
           </h3>
 
-          <p className="mt-2 line-clamp-3 text-sm leading-6 text-text-body">
+          <p className="mt-2 line-clamp-3 text-sm leading-6 text-fg2">
             {summary}
           </p>
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 text-sm text-text-muted">
+        <div className="mt-5 flex flex-col gap-3 text-sm text-fg3">
           <div className="flex items-center gap-2">
             <MapPin
               className="h-4 w-4 shrink-0"
@@ -147,7 +147,7 @@ export function EventCard({
               </span>
 
               {isFull && (
-                <Badge variant="danger">Full</Badge>
+                <Badge variant="outline">Full</Badge>
               )}
             </div>
           )}

@@ -1,9 +1,18 @@
 export interface NavLink {
   label: string;
   href: string;
+  hidden?: boolean;
 }
 
 export const navLinks: NavLink[] = [
+  {
+    label: "Home",
+    href: "/",
+  },
+  {
+    label: "About",
+    href: "/about",
+  },
   {
     label: "Projects",
     href: "/projects",
@@ -17,11 +26,12 @@ export const navLinks: NavLink[] = [
     href: "/people",
   },
   {
-    label: "About",
-    href: "/about",
+    label: "Achievements",
+    href: "/achievements",
   },
   {
-    label: "Contact",
-    href: "/contact",
+    label: "Gallery",
+    href: "/gallery",
   },
+  { label: "Join", href: "/join" },
 ];

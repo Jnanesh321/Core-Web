@@ -83,7 +83,7 @@ export function EventCardSection() {
     <section className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold">Event Cards</h2>
-        <p className="mt-2 text-sm text-text-muted">
+        <p className="mt-2 text-sm text-fg3">
           Event statuses, special cases, and loading state.
         </p>
       </div>
@@ -94,7 +94,7 @@ export function EventCardSection() {
         ))}
 
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-text-muted">
+          <h3 className="text-sm font-semibold text-fg3">
             Loading Skeleton
           </h3>
           <EventCardSkeleton />

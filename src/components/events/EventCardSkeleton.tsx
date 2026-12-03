@@ -7,7 +7,7 @@ export function EventCardSkeleton() {
     <article
       aria-label="Loading event"
       aria-busy="true"
-      className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface-1 p-5"
+      className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <Skeleton className="h-16 w-14" rounded="lg" />

@@ -5,11 +5,10 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
-  Clock,
   ChevronLeft,
   ChevronRight,
   Megaphone,
+  AlertTriangle,
   Pause,
   Play,
 } from "lucide-react";
@@ -18,29 +17,13 @@ export interface Announcement {
   id: string;
   message: string;
   href?: string;
-  type: "info" | "deadline" | "success";
-  publishedAt: string;
+  urgent?: boolean;
 }
 
 export interface AnnouncementBannerProps {
   announcements: Announcement[];
   autoRotateMs?: number;
 }
-
-const announcementStyles = {
-  info: {
-    icon: Megaphone,
-    iconClassName: "text-brand-cyan",
-  },
-  deadline: {
-    icon: Clock,
-    iconClassName: "text-warning",
-  },
-  success: {
-    icon: CheckCircle2,
-    iconClassName: "text-success",
-  },
-};
 
 export function AnnouncementBanner({
   announcements,
@@ -50,6 +33,7 @@ export function AnnouncementBanner({
   const [isHovered, setIsHovered] = React.useState(false);
   const [isFocused, setIsFocused] = React.useState(false);
   const [isManuallyPaused, setIsManuallyPaused] = React.useState(false);
+  const [hasManualNavigation, setHasManualNavigation] = React.useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] =
     React.useState(false);
   const [isFading, setIsFading] = React.useState(false);
@@ -118,6 +102,7 @@ export function AnnouncementBanner({
   );
 
   const showPrevious = () => {
+    setHasManualNavigation(true);
     const nextIndex =
       (currentIndex - 1 + announcementCount) % announcementCount;
 
@@ -125,6 +110,7 @@ export function AnnouncementBanner({
   };
 
   const showNext = React.useCallback(() => {
+    setHasManualNavigation(true);
     const nextIndex = (currentIndex + 1) % announcementCount;
     changeAnnouncement(nextIndex);
   }, [announcementCount, changeAnnouncement, currentIndex]);
@@ -159,14 +145,16 @@ export function AnnouncementBanner({
     return null;
   }
 
-  const { icon: Icon, iconClassName } =
-    announcementStyles[currentAnnouncement.type];
+  const Icon = currentAnnouncement.urgent ? AlertTriangle : Megaphone;
 
   return (
     <section
       role="region"
       aria-label="Announcements"
-      className="w-full border-y border-line bg-surface-1"
+      className={[
+        "w-full border-y border-div bg-bg2",
+        currentAnnouncement.urgent ? "border-l-[2px] border-l-fg" : "",
+      ].join(" ").trim()}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setIsFocused(true)}
@@ -185,26 +173,33 @@ export function AnnouncementBanner({
         <Icon
           size={18}
           aria-hidden="true"
-          className={`shrink-0 ${iconClassName}`}
+          className="shrink-0 text-fg"
         />
 
         <div
-          aria-live="polite"
+          aria-live={hasManualNavigation ? "polite" : "off"}
           aria-atomic="true"
           className={[
-            "min-w-0 flex-1 text-sm font-normal text-text-body",
+            "min-w-0 flex-1 text-sm text-fg2",
             prefersReducedMotion ? "" : "transition-opacity duration-200",
             isFading ? "opacity-0" : "opacity-100",
           ]
             .filter(Boolean)
             .join(" ")}
         >
-          <p className="break-words">{currentAnnouncement.message}</p>
+          <p
+            className={[
+              "break-words",
+              currentAnnouncement.urgent ? "font-semibold text-fg" : "",
+            ].join(" ").trim()}
+          >
+            {currentAnnouncement.message}
+          </p>
 
           {currentAnnouncement.href && (
             <Link
               href={currentAnnouncement.href}
-              className="mt-1 inline-flex min-h-8 items-center gap-1 font-medium text-brand-cyan hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+              className="mt-1 inline-flex min-h-8 items-center gap-1 font-medium text-fg hover:underline"
             >
               Learn more
               <ArrowRight size={14} aria-hidden="true" />
@@ -222,7 +217,7 @@ export function AnnouncementBanner({
               type="button"
               onClick={showPrevious}
               aria-label="Previous announcement"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-body hover:bg-white/5 hover:text-text-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-fg2 hover:border-line hover:bg-card-hover hover:text-fg"
             >
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
@@ -231,7 +226,7 @@ export function AnnouncementBanner({
               type="button"
               onClick={showNext}
               aria-label="Next announcement"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-body hover:bg-white/5 hover:text-text-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-fg2 hover:border-line hover:bg-card-hover hover:text-fg"
             >
               <ChevronRight size={18} aria-hidden="true" />
             </button>
@@ -245,7 +240,7 @@ export function AnnouncementBanner({
                   : "Pause announcement rotation"
               }
               aria-pressed={isManuallyPaused}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-body hover:bg-white/5 hover:text-text-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-fg2 hover:border-line hover:bg-card-hover hover:text-fg"
             >
               {isManuallyPaused ? (
                 <Play size={16} aria-hidden="true" />
