@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-
+import ThemeScript from "@/components/theme/ThemeScript";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -27,7 +27,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${jetBrainsMono.variable} ${pixelifySans.variable}`}
     >
-      <head />
+      <head>
+  <ThemeScript />
+</head>
       <body
         className="min-h-screen bg-bg text-fg2 antialiased"
       >

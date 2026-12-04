@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -16,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 
+import ThemeToggleSection from "./sections/ThemeToggleSection";
 import { Button } from "@/components/ui/button";
 import { SocialLinks, type SocialLinkItem } from "@/components/ui/SocialLinks";
 import { TechChip } from "@/components/ui/TechChip";
@@ -59,7 +61,7 @@ import { EventRow } from "@/components/events/EventRow";
 import { EventPosterCard } from "@/components/events/EventPosterCard";
 import { EventRowSkeleton } from "@/components/events/EventRowSkeleton";
 import { EventPosterCardSkeleton } from "@/components/events/EventPosterCardSkeleton";
-
+import { EventCardSection } from "@/components/events/EventCardSection";
 
 function ToastSection() {
   const { toast } = useToast();
@@ -261,45 +263,43 @@ function FormFieldSection() {
     </section>
   );
 }
-import { EventCardSection } from "@/components/events/EventCardSection";
 
 export default function UIShowcasePage() {
   const [demoMessage, setDemoMessage] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+
   const demoAnnouncements: Announcement[] = [
-  {
-    id: "demo-info",
-    message: "Registration is now open for the upcoming CoRE event!",
-    href: "/events",
-  },
-  {
-    id: "demo-deadline",
-    message: "Project submission deadline is approaching. Submit your project soon!",
-    href: "/projects",
-  },
-  {
-    id: "demo-success",
-    message: "Congratulations! The event registration has been completed successfully.",
-  },
-];
+    {
+      id: "demo-info",
+      message: "Registration is now open for the upcoming CoRE event!",
+      href: "/events",
+    },
+    {
+      id: "demo-deadline",
+      message:
+        "Project submission deadline is approaching. Submit your project soon!",
+      href: "/projects",
+    },
+    {
+      id: "demo-success",
+      message:
+        "Congratulations! The event registration has been completed successfully.",
+    },
+  ];
 
-const longDemoAnnouncement: Announcement[] = [
-  {
-    id: "demo-long",
-    message:
-      "Important announcement: Registration for the upcoming technical event is open now. Please read all the event guidelines carefully, complete your registration before the deadline, and contact the organizing team if you have any questions.",
-    href: "/events",
-  },
-];
+  const longDemoAnnouncement: Announcement[] = [
+    {
+      id: "demo-long",
+      message:
+        "Important announcement: Registration for the upcoming technical event is open now. Please read all the event guidelines carefully, complete your registration before the deadline, and contact the organizing team if you have any questions.",
+      href: "/events",
+    },
+  ];
 
-const singleDemoAnnouncement: Announcement[] = [
-  demoAnnouncements[0],
-];
+  const singleDemoAnnouncement: Announcement[] = [demoAnnouncements[0]];
 
-
-
- const allSevenSocialLinks: SocialLinkItem[] = [
+  const allSevenSocialLinks: SocialLinkItem[] = [
     { type: "github", url: "https://github.com/core-vcet" },
     { type: "linkedin", url: "https://linkedin.com/company/core-vcet" },
     { type: "instagram", url: "https://instagram.com/core.vcet" },
@@ -310,29 +310,28 @@ const singleDemoAnnouncement: Announcement[] = [
   ];
 
   const socialLinksWithInvalid: SocialLinkItem[] = [
-    { type: "github", url: "https://github.com/core-vcet", label: "CoRE GitHub" },
+    {
+      type: "github",
+      url: "https://github.com/core-vcet",
+      label: "CoRE GitHub",
+    },
     { type: "website", url: "" },
     { type: "twitter", url: "not-a-valid-url" },
     { type: "website", url: "javascript:alert(1)" },
     { type: "email", url: "core@vcetputtur.ac.in" },
   ];
-   return (
+
+  return (
     <main className="min-h-screen space-y-12 bg-bg p-8 text-fg">
       <header>
         <h1 className="text-3xl font-bold">CoRE UI Components</h1>
         <p className="mt-2 text-fg3">
           Preview of reusable UI primitives.
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            document.documentElement.classList.toggle("light");
-          }}
-          className="mt-4 inline-flex min-h-[44px] items-center rounded-lg border border-line px-4 text-fg hover:bg-card-hover"
-        >
-          Toggle dark / light
-        </button>
       </header>
+
+      {/* Theme Toggle */}
+      <ThemeToggleSection />
 
       {/* StatCard */}
       <section className="space-y-4">
@@ -345,6 +344,7 @@ const singleDemoAnnouncement: Announcement[] = [
           <StatCard label="Loading Metric" value={0} icon={Activity} loading />
         </div>
       </section>
+
       <ToastSection />
 
       <FormFieldSection />
@@ -655,112 +655,104 @@ const singleDemoAnnouncement: Announcement[] = [
         </div>
       </section>
 
-    {/* Announcement Banner */}
-<section className="space-y-6">
-  <h2 className="text-xl font-semibold">Announcement Banner</h2>
+      {/* Announcement Banner */}
+      <section className="space-y-6">
+        <h2 className="text-xl font-semibold">Announcement Banner</h2>
 
-  {/* Empty state */}
-  <div className="space-y-3">
-    <h3 className="text-lg font-medium">Empty State</h3>
+        {/* Empty state */}
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">Empty State</h3>
+          <div className="rounded-xl border border-line-strong bg-card p-5">
+            <AnnouncementBanner announcements={[]} />
+            <p className="text-sm text-fg3">
+              No announcements are displayed when the list is empty.
+            </p>
+          </div>
+        </div>
 
-    <div className="rounded-xl border border-line-strong bg-card p-5">
-      <AnnouncementBanner announcements={[]} />
+        {/* Single announcement */}
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">Single Announcement</h3>
+          <div className="overflow-hidden rounded-xl border border-line-strong">
+            <AnnouncementBanner announcements={singleDemoAnnouncement} />
+          </div>
+        </div>
 
-      <p className="text-sm text-fg3">
-        No announcements are displayed when the list is empty.
-      </p>
-    </div>
-  </div>
+        {/* Three announcements */}
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">
+            Multiple Announcements
+          </h3>
+          <div className="overflow-hidden rounded-xl border border-line-strong">
+            <AnnouncementBanner
+              announcements={demoAnnouncements}
+              autoRotateMs={6000}
+            />
+          </div>
+          <p className="text-sm text-fg3">
+            Includes info, deadline, and success announcements. Use the arrows
+            to navigate and the pause button to stop rotation.
+          </p>
+        </div>
 
-  {/* Single announcement */}
-  <div className="space-y-3">
-    <h3 className="text-lg font-medium">Single Announcement</h3>
+        {/* Long announcement */}
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">Long Announcement</h3>
+          <div className="overflow-hidden rounded-xl border border-line-strong">
+            <AnnouncementBanner announcements={longDemoAnnouncement} />
+          </div>
+          <p className="text-sm text-fg3">
+            Check that long messages wrap properly on smaller screens,
+            including at 360px width.
+          </p>
+        </div>
 
-    <div className="overflow-hidden rounded-xl border border-line-strong">
-      <AnnouncementBanner
-        announcements={singleDemoAnnouncement}
-      />
-    </div>
-  </div>
+        {/* Skeleton */}
+        <div className="space-y-3">
+          <h3 className="text-lg font-medium">
+            Announcement Banner Skeleton
+          </h3>
+          <div className="overflow-hidden rounded-xl border border-line-strong">
+            <AnnouncementBannerSkeleton />
+          </div>
+        </div>
 
-  {/* Three announcements */}
-  <div className="space-y-3">
-    <h3 className="text-lg font-medium">
-      Multiple Announcements
-    </h3>
+        <p className="text-sm text-fg3">
+          Auto-rotation pauses on hover and keyboard focus. It is disabled when
+          reduced motion is enabled.
+        </p>
+      </section>
 
-    <div className="overflow-hidden rounded-xl border border-line-strong">
-      <AnnouncementBanner
-        announcements={demoAnnouncements}
-        autoRotateMs={6000}
-      />
-    </div>
-
-    <p className="text-sm text-fg3">
-      Includes info, deadline, and success announcements.
-      Use the arrows to navigate and the pause button to stop rotation.
-    </p>
-  </div>
-
-  {/* Long announcement */}
-  <div className="space-y-3">
-    <h3 className="text-lg font-medium">
-      Long Announcement
-    </h3>
-
-    <div className="overflow-hidden rounded-xl border border-line-strong">
-      <AnnouncementBanner
-        announcements={longDemoAnnouncement}
-      />
-    </div>
-
-    <p className="text-sm text-fg3">
-      Check that long messages wrap properly on smaller screens,
-      including at 360px width.
-    </p>
-  </div>
-
-  {/* Skeleton */}
-  <div className="space-y-3">
-    <h3 className="text-lg font-medium">
-      Announcement Banner Skeleton
-    </h3>
-
-    <div className="overflow-hidden rounded-xl border border-line-strong">
-      <AnnouncementBannerSkeleton />
-    </div>
-  </div>
-
-  {/* Accessibility note */}
-  <p className="text-sm text-fg3">
-    Auto-rotation pauses on hover and keyboard focus.
-    It is disabled when reduced motion is enabled.
-  </p>
-</section>
-
-{/* SocialLinks */}
+      {/* SocialLinks */}
       <section className="space-y-6">
         <h2 className="text-xl font-semibold">SocialLinks</h2>
 
         <div className="space-y-3">
-          <h3 className="text-lg font-medium">All 7 Links (360px Wrap Check)</h3>
+          <h3 className="text-lg font-medium">
+            All 7 Links (360px Wrap Check)
+          </h3>
           <div className="w-[360px] max-w-full rounded-xl border border-dashed border-line-strong bg-card p-3">
             <SocialLinks links={allSevenSocialLinks} />
           </div>
           <p className="text-sm text-fg3">
-            Verify all 7 icons wrap onto a second row within 360px without horizontal overflow, and each has an accessible label.
+            Verify all 7 icons wrap onto a second row within 360px without
+            horizontal overflow, and each has an accessible label.
           </p>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-lg font-medium">Invalid / Empty URLs Ignored</h3>
+          <h3 className="text-lg font-medium">
+            Invalid / Empty URLs Ignored
+          </h3>
           <div className="rounded-xl border border-line-strong bg-card p-5">
             <SocialLinks links={socialLinksWithInvalid} />
           </div>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-lg font-medium">Empty List (Renders Nothing)</h3>
+          <h3 className="text-lg font-medium">
+            Empty List (Renders Nothing)
+          </h3>
           <div className="min-h-8 rounded-xl border border-dashed border-line-strong bg-card p-3">
             <SocialLinks links={[]} />
           </div>
@@ -780,7 +772,7 @@ const singleDemoAnnouncement: Announcement[] = [
         </div>
       </section>
 
-
+      {/* Wordmark */}
       <section className="space-y-6" id="wordmark">
         <h2 className="text-xl font-semibold">Wordmark</h2>
         <div className="flex flex-wrap items-center gap-8 rounded-xl border border-line-strong bg-card p-5">
@@ -789,6 +781,7 @@ const singleDemoAnnouncement: Announcement[] = [
         </div>
       </section>
 
+      {/* SectionHeader */}
       <section className="space-y-6" id="section-header">
         <h2 className="text-xl font-semibold">SectionHeader</h2>
         <SectionHeader
@@ -799,6 +792,7 @@ const singleDemoAnnouncement: Announcement[] = [
         />
       </section>
 
+      {/* Modal */}
       <section className="space-y-6" id="modal">
         <h2 className="text-xl font-semibold">Modal</h2>
         <div className="rounded-xl border border-line-strong bg-card p-5">
@@ -811,12 +805,17 @@ const singleDemoAnnouncement: Announcement[] = [
           description="Accessible center modal demonstration"
           footer={<Button onClick={() => setModalOpen(false)}>Close</Button>}
         >
-          <p className="text-fg2">Modal content remains monochrome and keyboard accessible.</p>
+          <p className="text-fg2">
+            Modal content remains monochrome and keyboard accessible.
+          </p>
         </Modal>
       </section>
 
+      {/* Event layouts */}
       <section className="space-y-6" id="event-layouts">
-        <h2 className="text-xl font-semibold">EventRow and EventPosterCard</h2>
+        <h2 className="text-xl font-semibold">
+          EventRow and EventPosterCard
+        </h2>
         <EventRow
           event={{
             slug: "open-demo",

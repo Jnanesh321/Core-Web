@@ -1,8 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "./nav-links";
+import ThemeToggle from "@/components/theme/ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -31,6 +33,10 @@ export default function Navbar() {
             </li>
           );
         })}
+
+        <li>
+          <ThemeToggle />
+        </li>
       </ul>
     </nav>
   );
