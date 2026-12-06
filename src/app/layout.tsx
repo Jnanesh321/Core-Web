@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ThemeScript from "@/components/theme/ThemeScript";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { inter, jetBrainsMono, pixelifySans } from "@/app/fonts";
 
@@ -49,6 +50,7 @@ export default function RootLayout({
             </main>
 
             <Footer />
+            <BackToTopButton />
           </div>
         </ToastProvider>
       </body>

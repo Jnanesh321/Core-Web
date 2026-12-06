@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -25,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Textarea, Select, FormField } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatCard } from "@/components/ui/StatCard";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -264,6 +264,39 @@ function FormFieldSection() {
   );
 }
 
+function BackToTopButtonSection() {
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="text-xl font-semibold">BackToTopButton</h2>
+        <p className="mt-1 text-sm text-fg3">
+          Appears after scrolling 400px, scrolls smoothly to the top (or
+          instantly when reduced motion is enabled), and moves focus to the
+          skip-link target.
+        </p>
+      </div>
+
+      <div className="space-y-3 rounded-xl border border-line-strong bg-card p-5">
+        <p className="text-sm font-medium text-fg">
+          Forced Visible Preview (44×44px, rounded-full, bg-card)
+        </p>
+        <div className="flex items-center gap-4">
+          <BackToTopButton forceVisible className="!static" />
+          <span className="text-sm text-fg3">
+            Hover or focus via Tab to inspect border, hover background, and
+            focus ring.
+          </span>
+        </div>
+      </div>
+
+      <div className="flex h-[500px] items-center justify-center rounded-xl border border-dashed border-line-strong bg-card/50 p-5 text-center text-sm text-fg3">
+        Tall scroll spacer — scroll down past 400px to test the fixed
+        bottom-right BackToTopButton in action.
+      </div>
+    </section>
+  );
+}
+
 export default function UIShowcasePage() {
   const [demoMessage, setDemoMessage] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
@@ -322,7 +355,7 @@ export default function UIShowcasePage() {
   ];
 
   return (
-    <main className="min-h-screen space-y-12 bg-bg p-8 text-fg">
+    <div className="min-h-screen space-y-12 bg-bg p-8 text-fg">
       <header>
         <h1 className="text-3xl font-bold">CoRE UI Components</h1>
         <p className="mt-2 text-fg3">
@@ -851,7 +884,8 @@ export default function UIShowcasePage() {
         <EventRowSkeleton />
       </section>
 
+      <BackToTopButtonSection />
       <EventCardSection />
-    </main>
+    </div>
   );
 }
