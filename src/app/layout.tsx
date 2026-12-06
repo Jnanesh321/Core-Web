@@ -1,8 +1,9 @@
 
 import type { Metadata } from "next";
-
+import ThemeScript from "@/components/theme/ThemeScript";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { inter, jetBrainsMono, pixelifySans } from "@/app/fonts";
 
@@ -27,7 +28,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${jetBrainsMono.variable} ${pixelifySans.variable}`}
     >
-      <head />
+      <head>
+  <ThemeScript />
+</head>
       <body
         className="min-h-screen bg-bg text-fg2 antialiased"
       >
@@ -47,6 +50,7 @@ export default function RootLayout({
             </main>
 
             <Footer />
+            <BackToTopButton />
           </div>
         </ToastProvider>
       </body>

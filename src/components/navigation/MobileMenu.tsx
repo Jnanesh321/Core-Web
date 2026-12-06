@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-
+import ThemeToggle from "@/components/theme/ThemeToggle";
 import { navLinks } from "./nav-links";
 import { useFocusTrap } from "@/lib/hooks/useFocusTrap";
 import { useScrollLock } from "@/lib/hooks/useScrollLock";
@@ -42,9 +42,11 @@ export default function MobileMenu() {
     };
   }, [isOpen]);
 
-  return (
-    <div className="md:hidden">
-      <button
+ return (
+  <div className="flex items-center gap-2 md:hidden">
+    <ThemeToggle />
+
+    <button
         ref={triggerRef}
         type="button"
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
