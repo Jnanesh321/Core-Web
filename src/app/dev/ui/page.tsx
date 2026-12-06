@@ -20,6 +20,7 @@ import ThemeToggleSection from "./sections/ThemeToggleSection";
 import { Button } from "@/components/ui/button";
 import { SocialLinks, type SocialLinkItem } from "@/components/ui/SocialLinks";
 import { TechChip } from "@/components/ui/TechChip";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { Badge } from "@/components/ui/badge";
 import { Input, Textarea, Select, FormField } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -802,6 +803,86 @@ export default function UIShowcasePage() {
             <TechChip name="Next.js" href="/projects?tech=nextjs" size="sm" />
             <TechChip name="PostgreSQL" size="sm" />
           </div>
+        </div>
+      </section>
+
+      {/* PhotoSlot */}
+      <section className="space-y-6" id="photo-slot">
+        <h2 className="text-xl font-semibold">PhotoSlot</h2>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-fg3">16:9 Aspect</h3>
+            <PhotoSlot
+              aspect="16:9"
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
+              alt="Team collaborating on laptops"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-fg3">4:3 Aspect</h3>
+            <PhotoSlot
+              aspect="4:3"
+              src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80"
+              alt="Workshop session in progress"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-fg3">4:5 Aspect</h3>
+            <PhotoSlot
+              aspect="4:5"
+              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80"
+              alt="Portrait workspace view"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-fg3">Without Photo</h3>
+            <PhotoSlot
+              aspect="16:9"
+              alt="Team at work"
+              placeholder="Photo here: team at work"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-fg3">Very Tall Image</h3>
+            <PhotoSlot
+              aspect="16:9"
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=1600&fit=crop"
+              alt="Tall circuit board close-up"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-sm font-medium text-fg3">Broken URL</h3>
+            <PhotoSlot
+              aspect="16:9"
+              src="https://images.unsplash.com/photo-non-existent-404-test"
+              alt="Event recap"
+              placeholder="Photo here: event recap"
+            />
+          </div>
+        </div>
+
+        <div className="max-w-sm space-y-2">
+          <h3 className="text-sm font-medium text-fg3">
+            Clickable Parent (Tab to test focus-within)
+          </h3>
+          <a
+            href="#photo-slot-focus-demo"
+            className="block rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-fg"
+          >
+            <PhotoSlot
+              aspect="16:9"
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
+              alt="Focusable card photo"
+            />
+          </a>
         </div>
       </section>
 

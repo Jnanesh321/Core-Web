@@ -156,3 +156,22 @@ h6 {
   background: var(--text);
   color: var(--bg);
 }
+.core-photo,
+.photo-slot {
+  filter: grayscale(1);
+  transition: filter 250ms ease;
+}
+
+.core-photo:hover,
+.photo-slot:hover,
+.core-photo:focus-within,
+.photo-slot:focus-within {
+  filter: grayscale(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-photo,
+  .photo-slot {
+    transition: none;
+  }
+}
