@@ -309,6 +309,7 @@ model Project {
 
   contributors ProjectContributor[]
   technologies ProjectTechnology[]
+  achievements Achievement[]
 
   @@index([approvalStatus, featured])
   @@map("projects")
@@ -403,6 +404,7 @@ model Event {
   attendances   Attendance[]
   announcements Announcement[]
   albums        Album[]
+  achievements  Achievement[]
 
   @@index([status, startAt])
   @@map("events")
@@ -532,14 +534,22 @@ model Achievement {
   slug         String    @unique
   description  String?   @db.Text
   proofUrl     String?
+  proofPublic  Boolean   @default(false)
   issuer       String?
   date         DateTime?
+  type         String?
+  level        String?
   verified     Boolean   @default(false)
+  public       Boolean   @default(false)
   verifiedById String?
+  eventId      String?
+  projectId    String?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
   members AchievementMember[]
+  event   Event?              @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  project Project?            @relation(fields: [projectId], references: [id], onDelete: SetNull)
 
   @@map("achievements")
 }
@@ -583,14 +593,17 @@ model Announcement {
 }
 
 model Album {
-  id          String   @id @default(cuid())
+  id          String         @id @default(cuid())
   title       String
-  slug        String   @unique
-  description String?  @db.Text
+  slug        String         @unique
+  description String?        @db.Text
   coverUrl    String?
   eventId     String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  date        DateTime?
+  category    String?
+  status      ApprovalStatus @default(DRAFT)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
 
   event Event?  @relation(fields: [eventId], references: [id], onDelete: SetNull)
   media Media[]
@@ -599,15 +612,19 @@ model Album {
 }
 
 model Media {
-  id         String   @id @default(cuid())
-  albumId    String?
-  title      String?
-  url        String
-  type       String?
-  publicId   String?
-  uploaderId String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id           String         @id @default(cuid())
+  albumId      String?
+  title        String?
+  url          String
+  thumbnailUrl String?
+  caption      String?
+  altText      String?
+  type         String?
+  status       ApprovalStatus @default(DRAFT)
+  publicId     String?
+  uploaderId   String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
 
   album Album? @relation(fields: [albumId], references: [id], onDelete: SetNull)
 
