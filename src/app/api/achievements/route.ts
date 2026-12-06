@@ -1,29 +1,30 @@
+
 import { NextRequest, NextResponse } from "next/server";
-import {
-  listPublicAchievements,
-  publicAchievementsQuerySchema,
-} from "@/services/public-showcase.service";
+import { listPublicAchievements } from "@/services/achievement.service";
+import { achievementFilterSchema } from "@/types/achievement-filter.schema";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const validation = publicAchievementsQuerySchema.safeParse({
-      search: searchParams.get("search") || undefined,
-      page: searchParams.get("page") || undefined,
+
+    const validation = achievementFilterSchema.safeParse({
+      type: searchParams.get("type") || undefined,
+      level: searchParams.get("level") || undefined,
+      year: searchParams.get("year") || undefined,
+      cursor: searchParams.get("cursor") || undefined,
       limit: searchParams.get("limit") || undefined,
     });
 
     if (!validation.success) {
-      const flattened = validation.error.flatten();
       return NextResponse.json(
         {
           ok: false,
           error: {
             code: "VALIDATION_ERROR",
             message: "Invalid query parameters",
-            details: flattened.fieldErrors,
+            details: validation.error.flatten().fieldErrors,
           },
         },
         { status: 400 }
@@ -31,9 +32,14 @@ export async function GET(req: NextRequest) {
     }
 
     const data = await listPublicAchievements(validation.data);
-    return NextResponse.json({ ok: true, data }, { status: 200 });
+
+    return NextResponse.json(
+      { ok: true, data },
+      { status: 200 }
+    );
   } catch (err) {
     console.error("[AchievementsRoute] Error listing achievements:", err);
+
     return NextResponse.json(
       {
         ok: false,
