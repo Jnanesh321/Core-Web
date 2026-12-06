@@ -106,6 +106,50 @@ h6 {
   }
 }
 
+/* CoRE Boot & Route Loader Animations */
+@keyframes emblem-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes core-emblem-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes core-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.emblem-orbit {
+  animation: emblem-orbit 45s linear infinite;
+}
+
+.core-loader-emblem {
+  animation: core-emblem-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.core-loader-wordmark {
+  animation: core-wordmark-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) 450ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -114,6 +158,14 @@ h6 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .emblem-orbit,
+  .core-loader-emblem,
+  .core-loader-wordmark {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .animate-shimmer::after {
