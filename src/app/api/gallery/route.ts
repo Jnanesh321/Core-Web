@@ -1,39 +1,44 @@
+
 import { NextRequest, NextResponse } from "next/server";
-import {
-  listPublicGalleryAlbums,
-  publicGalleryQuerySchema,
-} from "@/services/public-showcase.service";
+import { listPublicGallery } from "@/services/gallery.service";
+import { galleryFilterSchema } from "@/types/gallery-filter.schema";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const validation = publicGalleryQuerySchema.safeParse({
-      eventId: searchParams.get("eventId") || undefined,
-      page: searchParams.get("page") || undefined,
+
+    const validation = galleryFilterSchema.safeParse({
+      eventSlug: searchParams.get("eventSlug") || undefined,
+      category: searchParams.get("category") || undefined,
+      cursor: searchParams.get("cursor") || undefined,
       limit: searchParams.get("limit") || undefined,
     });
 
     if (!validation.success) {
-      const flattened = validation.error.flatten();
       return NextResponse.json(
         {
           ok: false,
           error: {
             code: "VALIDATION_ERROR",
             message: "Invalid query parameters",
-            details: flattened.fieldErrors,
+            details: validation.error.flatten().fieldErrors,
           },
         },
         { status: 400 }
       );
     }
 
-    const data = await listPublicGalleryAlbums(validation.data);
-    return NextResponse.json({ ok: true, data }, { status: 200 });
+    const data = await listPublicGallery(validation.data);
+
+    return NextResponse.json(
+      { ok: true, data },
+      { status: 200 }
+    );
   } catch (err) {
-    console.error("[GalleryRoute] Error listing gallery albums:", err);
+    console.error("[GalleryRoute] Error listing albums:", err);
+
     return NextResponse.json(
       {
         ok: false,
