@@ -24,7 +24,7 @@ export function CoreLoader({
       aria-label="Loading CoRE"
       aria-live="polite"
       data-loader-mode={mode}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text)] transition-opacity duration-200 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text)] transition-opacity duration-300 ${
         fadingOut ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -72,22 +72,37 @@ export function InitialBootLoader() {
         setPhase("done");
         return;
       }
-      window.sessionStorage.setItem(BOOT_SESSION_KEY, "1");
     } catch {
       // Ignore storage restrictions in private browsing
     }
+
+    const markSeen = () => {
+      try {
+        window.sessionStorage.setItem(BOOT_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage restrictions
+      }
+    };
 
     const prefersReduced =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
-      const doneTimer = window.setTimeout(() => setPhase("done"), 300);
+      const doneTimer = window.setTimeout(() => {
+        markSeen();
+        setPhase("done");
+      }, 450);
       return () => window.clearTimeout(doneTimer);
     }
 
-    const fadeTimer = window.setTimeout(() => setPhase("fading"), 900);
-    const doneTimer = window.setTimeout(() => setPhase("done"), 1100);
+    const fadeTimer = window.setTimeout(() => {
+      markSeen();
+      setPhase("fading");
+    }, 1450);
+    const doneTimer = window.setTimeout(() => {
+      setPhase("done");
+    }, 1750);
 
     return () => {
       window.clearTimeout(fadeTimer);

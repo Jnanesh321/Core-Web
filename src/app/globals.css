@@ -143,11 +143,11 @@ h6 {
 }
 
 .core-loader-emblem {
-  animation: core-emblem-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: core-emblem-in 350ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .core-loader-wordmark {
-  animation: core-wordmark-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) 450ms both;
+  animation: core-wordmark-in 350ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
