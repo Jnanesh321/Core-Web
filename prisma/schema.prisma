@@ -460,6 +460,7 @@ model EventRegistration {
   eventId       String
   userId        String
   teamId        String?
+  passCode      String?            @unique
   status        RegistrationStatus @default(REGISTERED)
   customAnswers Json?
   registeredAt  DateTime           @default(now())

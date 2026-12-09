@@ -1,7 +1,12 @@
+import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { EventStatus, Prisma, RegistrationStatus, RoleName } from "@prisma/client";
 import { RegisterEventInput } from "@/types/event-registration.schema";
 import { hasRole } from "@/lib/permissions";
+
+export function generatePassCode(): string {
+  return `CORE-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+}
 
 export class EventNotFoundError extends Error {
   statusCode = 404;
@@ -35,11 +40,32 @@ export class EventCapacityReachedError extends Error {
   }
 }
 
+export interface DuplicateRegistrationDetails {
+  registration: {
+    id: string;
+    passCode: string;
+    status: RegistrationStatus;
+    registeredAt: Date;
+    event: {
+      id: string;
+      slug: string;
+      title: string;
+      startAt: Date;
+      venue: string | null;
+    };
+  };
+}
+
 export class DuplicateRegistrationError extends Error {
   statusCode = 409;
-  constructor(message = "User is already registered for this event") {
+  details?: DuplicateRegistrationDetails;
+  constructor(
+    message = "Already registered for this event",
+    details?: DuplicateRegistrationDetails
+  ) {
     super(message);
     this.name = "DuplicateRegistrationError";
+    this.details = details;
   }
 }
 
@@ -72,7 +98,8 @@ export async function registerForEvent(
   user: { id: string; email: string | null; roles: RoleName[] },
   input: RegisterEventInput
 ) {
-  return await prisma.$transaction(async (tx) => {
+  try {
+    return await prisma.$transaction(async (tx) => {
     // 1. Load event
     const event = await tx.event.findUnique({
       where: { slug },
@@ -127,11 +154,25 @@ export async function registerForEvent(
       existingRegistration &&
       existingRegistration.status === RegistrationStatus.REGISTERED
     ) {
-      throw new DuplicateRegistrationError("You are already registered for this event");
+      throw new DuplicateRegistrationError("Already registered for this event", {
+        registration: {
+          id: existingRegistration.id,
+          passCode: existingRegistration.passCode ?? "",
+          status: existingRegistration.status,
+          registeredAt: existingRegistration.registeredAt,
+          event: {
+            id: event.id,
+            slug: event.slug,
+            title: event.title,
+            startAt: event.startAt,
+            venue: event.location,
+          },
+        },
+      });
     }
 
     // 6. Handle Team validation and team members if specified
-    const teamMemberUsers: Array<{ id: string; email: string | null }> = [];
+    const teamMemberUsers: Array<{ id: string; email: string | null; existingPassCode: string | null }> = [];
     if (input.team) {
       const normalizedMemberEmails = Array.from(
         new Set(
@@ -169,7 +210,10 @@ export async function registerForEvent(
           );
         }
 
-        teamMemberUsers.push(memberUser);
+        teamMemberUsers.push({
+          ...memberUser,
+          existingPassCode: memberReg?.passCode ?? null,
+        });
       }
     }
 
@@ -232,11 +276,13 @@ export async function registerForEvent(
             teamId: createdTeam.id,
             status: RegistrationStatus.REGISTERED,
             registeredAt: now,
+            ...(tm.existingPassCode ? {} : { passCode: generatePassCode() }),
           },
           create: {
             eventId: event.id,
             userId: tm.id,
             teamId: createdTeam.id,
+            passCode: generatePassCode(),
             status: RegistrationStatus.REGISTERED,
             registeredAt: now,
           },
@@ -245,6 +291,7 @@ export async function registerForEvent(
     }
 
     // 9. Create or update registration for the user
+    const passCode = existingRegistration?.passCode ?? generatePassCode();
     const registration = await tx.eventRegistration.upsert({
       where: {
         eventId_userId: {
@@ -254,6 +301,7 @@ export async function registerForEvent(
       },
       update: {
         teamId,
+        passCode,
         status: RegistrationStatus.REGISTERED,
         customAnswers: (input.answers as Prisma.InputJsonValue) ?? Prisma.JsonNull,
         registeredAt: now,
@@ -262,6 +310,7 @@ export async function registerForEvent(
         eventId: event.id,
         userId: user.id,
         teamId,
+        passCode,
         status: RegistrationStatus.REGISTERED,
         customAnswers: (input.answers as Prisma.InputJsonValue) ?? Prisma.JsonNull,
         registeredAt: now,
@@ -270,9 +319,29 @@ export async function registerForEvent(
 
     return {
       registrationId: registration.id,
+      passCode: registration.passCode,
+      eventId: event.id,
+      eventSlug: event.slug,
+      eventTitle: event.title,
       status: registration.status,
+      registeredAt: registration.registeredAt,
     };
-  });
+    });
+  } catch (err) {
+    if (
+      err instanceof DuplicateRegistrationError &&
+      err.details &&
+      !err.details.registration.passCode
+    ) {
+      const backfilledCode = generatePassCode();
+      await prisma.eventRegistration.update({
+        where: { id: err.details.registration.id },
+        data: { passCode: backfilledCode },
+      });
+      err.details.registration.passCode = backfilledCode;
+    }
+    throw err;
+  }
 }
 
 export async function cancelRegistration(

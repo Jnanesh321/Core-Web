@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { RoleName } from "@prisma/client";
+import { generatePassCode } from "@/services/event-registration.service";
 
 export interface MyStudentProfile {
   department: string;
@@ -30,6 +31,7 @@ export interface MyProfileResponse {
 
 export interface MyRegistrationItem {
   id: string;
+  passCode: string;
   status: string;
   registeredAt: Date;
   event: {
@@ -133,6 +135,7 @@ export async function getMyRegistrations(
     },
     select: {
       id: true,
+      passCode: true,
       status: true,
       registeredAt: true,
       event: {
@@ -161,25 +164,39 @@ export async function getMyRegistrations(
     },
   });
 
-  return registrations.map((r) => ({
-    id: r.id,
-    status: r.status,
-    registeredAt: r.registeredAt,
-    event: {
-      id: r.event.id,
-      slug: r.event.slug,
-      title: r.event.title,
-      category: r.event.series?.name ?? r.event.tagLine ?? null,
-      status: r.event.status,
-      startAt: r.event.startAt,
-      endAt: r.event.endAt,
-      venue: r.event.location,
-    },
-    team: r.team
-      ? {
-          id: r.team.id,
-          name: r.team.name,
-        }
-      : null,
-  }));
+  return await Promise.all(
+    registrations.map(async (r) => {
+      let passCode = r.passCode;
+      if (!passCode) {
+        passCode = generatePassCode();
+        await prisma.eventRegistration.update({
+          where: { id: r.id },
+          data: { passCode },
+        });
+      }
+
+      return {
+        id: r.id,
+        passCode,
+        status: r.status,
+        registeredAt: r.registeredAt,
+        event: {
+          id: r.event.id,
+          slug: r.event.slug,
+          title: r.event.title,
+          category: r.event.series?.name ?? r.event.tagLine ?? null,
+          status: r.event.status,
+          startAt: r.event.startAt,
+          endAt: r.event.endAt,
+          venue: r.event.location,
+        },
+        team: r.team
+          ? {
+              id: r.team.id,
+              name: r.team.name,
+            }
+          : null,
+      };
+    })
+  );
 }

@@ -65,11 +65,21 @@ export async function POST(req: NextRequest, { params }: RouteParams) {
     if (err instanceof RegistrationClosedError) {
       return NextResponse.json({ error: "REGISTRATION_CLOSED" }, { status: 409 });
     }
-    if (
-      err instanceof EventCapacityReachedError ||
-      err instanceof DuplicateRegistrationError
-    ) {
+    if (err instanceof EventCapacityReachedError) {
       return NextResponse.json({ error: err.message }, { status: 409 });
+    }
+    if (err instanceof DuplicateRegistrationError) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: {
+            code: "ALREADY_REGISTERED",
+            message: err.message,
+            ...(err.details ? { details: err.details } : {}),
+          },
+        },
+        { status: 409 }
+      );
     }
     if (err instanceof TeamMemberNotFoundError) {
       return NextResponse.json({ error: err.message }, { status: 400 });

@@ -195,6 +195,7 @@ Registers the authenticated user for a `REGISTRATION_OPEN` event inside an atomi
     "ok": true,
     "data": {
       "registrationId": "clx...",
+      "passCode": "CORE-A1B2C3D4",
       "eventId": "clx...",
       "eventSlug": "core-hacksprint-2026",
       "eventTitle": "CoRE HackSprint 2026",
@@ -203,36 +204,57 @@ Registers the authenticated user for a `REGISTRATION_OPEN` event inside an atomi
     }
   }
   ```
+- **Conflict Response (`409 ALREADY_REGISTERED`):**
+  ```json
+  {
+    "ok": false,
+    "error": {
+      "code": "ALREADY_REGISTERED",
+      "message": "Already registered for this event",
+      "details": {
+        "registration": {
+          "id": "clx...",
+          "passCode": "CORE-A1B2C3D4",
+          "status": "REGISTERED",
+          "registeredAt": "2026-11-29T11:40:00.000Z",
+          "event": {
+            "id": "clx...",
+            "slug": "core-hacksprint-2026",
+            "title": "CoRE HackSprint 2026",
+            "startAt": "2026-12-15T09:30:00.000Z",
+            "venue": "VCET Main Auditorium"
+          }
+        }
+      }
+    }
+  }
+  ```
 - **Errors:** `401 UNAUTHORIZED`, `404 NOT_FOUND`, `400 EVENT_CLOSED`, `400 REGISTRATION_CLOSED`, `409 ALREADY_REGISTERED`, `409 EVENT_FULL`.
 
 ### `GET /api/me/registrations`
-Lists all active (non-`CANCELLED`) event registrations for the authenticated user ordered by `event.startAt` ascending.
+Lists event registrations for the authenticated user ordered by `event.startAt` descending.
 - **Auth:** Authenticated (`STUDENT`+)
 - **Response (`200`):**
   ```json
-  {
-    "ok": true,
-    "data": [
-      {
+  [
+    {
+      "id": "clx...",
+      "passCode": "CORE-A1B2C3D4",
+      "status": "REGISTERED",
+      "registeredAt": "2026-11-29T11:40:00.000Z",
+      "event": {
         "id": "clx...",
-        "status": "REGISTERED",
-        "registeredAt": "2026-11-29T11:40:00.000Z",
-        "attendedAt": null,
-        "event": {
-          "id": "clx...",
-          "title": "CoRE HackSprint 2026",
-          "slug": "core-hacksprint-2026",
-          "tagLine": null,
-          "location": "VCET Main Auditorium",
-          "isOnline": false,
-          "startAt": "2026-12-15T09:30:00.000Z",
-          "endAt": "2026-12-16T09:30:00.000Z",
-          "bannerUrl": null,
-          "status": "REGISTRATION_OPEN"
-        }
-      }
-    ]
-  }
+        "slug": "core-hacksprint-2026",
+        "title": "CoRE HackSprint 2026",
+        "category": "Hackathon",
+        "status": "REGISTRATION_OPEN",
+        "startAt": "2026-12-15T09:30:00.000Z",
+        "endAt": "2026-12-16T09:30:00.000Z",
+        "venue": "VCET Main Auditorium"
+      },
+      "team": null
+    }
+  ]
   ```
 
 ---
